@@ -1,0 +1,198 @@
+{
+  "id": "nashik_trimbakeshwar_overview",
+  "label": "Nashik \u2194 Trimbakeshwar (1:5 Overview)",
+  "defaultWorldScale": 0.2,
+  "bounds": {
+    "minX": -31900.0,
+    "maxX": 11200.0,
+    "minZ": -6200.0,
+    "maxZ": 15300.0
+  },
+  "gridCols": 4,
+  "gridRows": 2,
+  "counts": {
+    "roads": 1729,
+    "bridges": 270,
+    "tunnels": 11,
+    "buildingSamples": 2274,
+    "waterways": 146,
+    "landcover": 234,
+    "landmarks": 17,
+    "railways": 35
+  },
+  "heightmap": {
+    "width": 161,
+    "height": 81,
+    "minX": -31900.0,
+    "maxX": 11200.0,
+    "minZ": -6200.0,
+    "maxZ": 15300.0,
+    "baseElevationM": 567.7,
+    "sourceMinM": 533.69,
+    "sourceMaxM": 1270.06,
+    "verticalExaggeration": 1.4,
+    "file": "assets/world/overview/heightmap.bin"
+  },
+  "chunks": [
+    {
+      "id": "ov_0_0",
+      "cx": 0,
+      "cz": 0,
+      "bounds": {
+        "minX": -31900.0,
+        "maxX": -21125.0,
+        "minZ": -6200.0,
+        "maxZ": 4550.0
+      },
+      "file": "assets/world/overview/chunks/chunk_0_0.json",
+      "counts": {
+        "roads": 26,
+        "buildingSamples": 0,
+        "waterways": 9,
+        "landcover": 21,
+        "landmarks": 0,
+        "railways": 0
+      }
+    },
+    {
+      "id": "ov_0_1",
+      "cx": 0,
+      "cz": 1,
+      "bounds": {
+        "minX": -31900.0,
+        "maxX": -21125.0,
+        "minZ": 4550.0,
+        "maxZ": 15300.0
+      },
+      "file": "assets/world/overview/chunks/chunk_0_1.json",
+      "counts": {
+        "roads": 82,
+        "buildingSamples": 0,
+        "waterways": 22,
+        "landcover": 35,
+        "landmarks": 6,
+        "railways": 0
+      }
+    },
+    {
+      "id": "ov_1_0",
+      "cx": 1,
+      "cz": 0,
+      "bounds": {
+        "minX": -21125.0,
+        "maxX": -10350.0,
+        "minZ": -6200.0,
+        "maxZ": 4550.0
+      },
+      "file": "assets/world/overview/chunks/chunk_1_0.json",
+      "counts": {
+        "roads": 26,
+        "buildingSamples": 13,
+        "waterways": 10,
+        "landcover": 16,
+        "landmarks": 0,
+        "railways": 0
+      }
+    },
+    {
+      "id": "ov_1_1",
+      "cx": 1,
+      "cz": 1,
+      "bounds": {
+        "minX": -21125.0,
+        "maxX": -10350.0,
+        "minZ": 4550.0,
+        "maxZ": 15300.0
+      },
+      "file": "assets/world/overview/chunks/chunk_1_1.json",
+      "counts": {
+        "roads": 26,
+        "buildingSamples": 2,
+        "waterways": 1,
+        "landcover": 15,
+        "landmarks": 0,
+        "railways": 0
+      }
+    },
+    {
+      "id": "ov_2_0",
+      "cx": 2,
+      "cz": 0,
+      "bounds": {
+        "minX": -10350.0,
+        "maxX": 425.0,
+        "minZ": -6200.0,
+        "maxZ": 4550.0
+      },
+      "file": "assets/world/overview/chunks/chunk_2_0.json",
+      "counts": {
+        "roads": 827,
+        "buildingSamples": 854,
+        "waterways": 61,
+        "landcover": 72,
+        "landmarks": 7,
+        "railways": 0
+      }
+    },
+    {
+      "id": "ov_2_1",
+      "cx": 2,
+      "cz": 1,
+      "bounds": {
+        "minX": -10350.0,
+        "maxX": 425.0,
+        "minZ": 4550.0,
+        "maxZ": 15300.0
+      },
+      "file": "assets/world/overview/chunks/chunk_2_1.json",
+      "counts": {
+        "roads": 137,
+        "buildingSamples": 283,
+        "waterways": 4,
+        "landcover": 38,
+        "landmarks": 0,
+        "railways": 0
+      }
+    },
+    {
+      "id": "ov_3_0",
+      "cx": 3,
+      "cz": 0,
+      "bounds": {
+        "minX": 425.0,
+        "maxX": 11200.0,
+        "minZ": -6200.0,
+        "maxZ": 4550.0
+      },
+      "file": "assets/world/overview/chunks/chunk_3_0.json",
+      "counts": {
+        "roads": 422,
+        "buildingSamples": 684,
+        "waterways": 32,
+        "landcover": 29,
+        "landmarks": 2,
+        "railways": 9
+      }
+    },
+    {
+      "id": "ov_3_1",
+      "cx": 3,
+      "cz": 1,
+      "bounds": {
+        "minX": 425.0,
+        "maxX": 11200.0,
+        "minZ": 4550.0,
+        "maxZ": 15300.0
+      },
+      "file": "assets/world/overview/chunks/chunk_3_1.json",
+      "counts": {
+        "roads": 183,
+        "buildingSamples": 438,
+        "waterways": 7,
+        "landcover": 8,
+        "landmarks": 2,
+        "railways": 26
+      }
+    }
+  ]
+}

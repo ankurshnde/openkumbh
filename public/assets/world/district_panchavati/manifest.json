@@ -1,0 +1,448 @@
+{
+  "id": "district_panchavati",
+  "label": "Panchavati & Ramkund (1:1 Playable)",
+  "defaultWorldScale": 1.0,
+  "bounds": {
+    "minX": -550.0,
+    "maxX": 550.0,
+    "minZ": -550.0,
+    "maxZ": 550.0
+  },
+  "gridCols": 4,
+  "gridRows": 4,
+  "counts": {
+    "roads": 254,
+    "bridges": 19,
+    "tunnels": 3,
+    "buildings": 418,
+    "waterways": 7,
+    "landcover": 16,
+    "landmarks": 29,
+    "railways": 0
+  },
+  "gradeSeparatedCrossings": [
+    {
+      "x": -337.96,
+      "z": -102.13,
+      "upperRoad": "Ahilyabai Holkar Bridge",
+      "upperLayer": 1,
+      "lowerRoad": "pedestrian",
+      "lowerLayer": 0
+    },
+    {
+      "x": -335.77,
+      "z": -104.5,
+      "upperRoad": "Ahilyabai Holkar Bridge",
+      "upperLayer": 1,
+      "lowerRoad": "footway",
+      "lowerLayer": 0
+    },
+    {
+      "x": 22.11,
+      "z": 310.64,
+      "upperRoad": "Gadge Maharaj Bridge",
+      "upperLayer": 1,
+      "lowerRoad": "tertiary",
+      "lowerLayer": 0
+    },
+    {
+      "x": -56.69,
+      "z": 333.65,
+      "upperRoad": "Gadge Maharaj Bridge",
+      "upperLayer": 1,
+      "lowerRoad": "residential",
+      "lowerLayer": 0
+    },
+    {
+      "x": -344.77,
+      "z": -116.75,
+      "upperRoad": "footway",
+      "upperLayer": 1,
+      "lowerRoad": "pedestrian",
+      "lowerLayer": 0
+    },
+    {
+      "x": -342.5,
+      "z": -119.32,
+      "upperRoad": "footway",
+      "upperLayer": 1,
+      "lowerRoad": "footway",
+      "lowerLayer": 0
+    },
+    {
+      "x": -49.67,
+      "z": 177.01,
+      "upperRoad": "pedestrian",
+      "upperLayer": 1,
+      "lowerRoad": "footway",
+      "lowerLayer": 0
+    },
+    {
+      "x": -89.31,
+      "z": 176.76,
+      "upperRoad": "pedestrian",
+      "upperLayer": 1,
+      "lowerRoad": "footway",
+      "lowerLayer": 0
+    },
+    {
+      "x": -342.72,
+      "z": -111.13,
+      "upperRoad": "Ahilyabai Holkar Bridge",
+      "upperLayer": 1,
+      "lowerRoad": "pedestrian",
+      "lowerLayer": 0
+    },
+    {
+      "x": -340.53,
+      "z": -113.55,
+      "upperRoad": "Ahilyabai Holkar Bridge",
+      "upperLayer": 1,
+      "lowerRoad": "footway",
+      "lowerLayer": 0
+    },
+    {
+      "x": -332.79,
+      "z": -98.82,
+      "upperRoad": "footway",
+      "upperLayer": 1,
+      "lowerRoad": "footway",
+      "lowerLayer": 0
+    }
+  ],
+  "heightmap": {
+    "width": 121,
+    "height": 121,
+    "minX": -600.0,
+    "maxX": 600.0,
+    "minZ": -600.0,
+    "maxZ": 600.0,
+    "baseElevationM": 566.46,
+    "sourceMinM": 556.5,
+    "sourceMaxM": 588.82,
+    "verticalExaggeration": 0.45,
+    "file": "assets/world/district_panchavati/heightmap.bin"
+  },
+  "chunks": [
+    {
+      "id": "d_0_0",
+      "cx": 0,
+      "cz": 0,
+      "bounds": {
+        "minX": -550.0,
+        "maxX": -275.0,
+        "minZ": -550.0,
+        "maxZ": -275.0
+      },
+      "file": "assets/world/district_panchavati/chunks/chunk_0_0.json",
+      "counts": {
+        "roads": 21,
+        "buildings": 44,
+        "waterways": 1,
+        "landcover": 2,
+        "landmarks": 1,
+        "railways": 0
+      }
+    },
+    {
+      "id": "d_0_1",
+      "cx": 0,
+      "cz": 1,
+      "bounds": {
+        "minX": -550.0,
+        "maxX": -275.0,
+        "minZ": -275.0,
+        "maxZ": 0.0
+      },
+      "file": "assets/world/district_panchavati/chunks/chunk_0_1.json",
+      "counts": {
+        "roads": 27,
+        "buildings": 24,
+        "waterways": 1,
+        "landcover": 2,
+        "landmarks": 3,
+        "railways": 0
+      }
+    },
+    {
+      "id": "d_0_2",
+      "cx": 0,
+      "cz": 2,
+      "bounds": {
+        "minX": -550.0,
+        "maxX": -275.0,
+        "minZ": 0.0,
+        "maxZ": 275.0
+      },
+      "file": "assets/world/district_panchavati/chunks/chunk_0_2.json",
+      "counts": {
+        "roads": 24,
+        "buildings": 17,
+        "waterways": 0,
+        "landcover": 0,
+        "landmarks": 2,
+        "railways": 0
+      }
+    },
+    {
+      "id": "d_0_3",
+      "cx": 0,
+      "cz": 3,
+      "bounds": {
+        "minX": -550.0,
+        "maxX": -275.0,
+        "minZ": 275.0,
+        "maxZ": 550.0
+      },
+      "file": "assets/world/district_panchavati/chunks/chunk_0_3.json",
+      "counts": {
+        "roads": 17,
+        "buildings": 35,
+        "waterways": 0,
+        "landcover": 0,
+        "landmarks": 0,
+        "railways": 0
+      }
+    },
+    {
+      "id": "d_1_0",
+      "cx": 1,
+      "cz": 0,
+      "bounds": {
+        "minX": -275.0,
+        "maxX": 0.0,
+        "minZ": -550.0,
+        "maxZ": -275.0
+      },
+      "file": "assets/world/district_panchavati/chunks/chunk_1_0.json",
+      "counts": {
+        "roads": 9,
+        "buildings": 44,
+        "waterways": 0,
+        "landcover": 0,
+        "landmarks": 1,
+        "railways": 0
+      }
+    },
+    {
+      "id": "d_1_1",
+      "cx": 1,
+      "cz": 1,
+      "bounds": {
+        "minX": -275.0,
+        "maxX": 0.0,
+        "minZ": -275.0,
+        "maxZ": 0.0
+      },
+      "file": "assets/world/district_panchavati/chunks/chunk_1_1.json",
+      "counts": {
+        "roads": 17,
+        "buildings": 40,
+        "waterways": 1,
+        "landcover": 2,
+        "landmarks": 4,
+        "railways": 0
+      }
+    },
+    {
+      "id": "d_1_2",
+      "cx": 1,
+      "cz": 2,
+      "bounds": {
+        "minX": -275.0,
+        "maxX": 0.0,
+        "minZ": 0.0,
+        "maxZ": 275.0
+      },
+      "file": "assets/world/district_panchavati/chunks/chunk_1_2.json",
+      "counts": {
+        "roads": 29,
+        "buildings": 33,
+        "waterways": 1,
+        "landcover": 1,
+        "landmarks": 3,
+        "railways": 0
+      }
+    },
+    {
+      "id": "d_1_3",
+      "cx": 1,
+      "cz": 3,
+      "bounds": {
+        "minX": -275.0,
+        "maxX": 0.0,
+        "minZ": 275.0,
+        "maxZ": 550.0
+      },
+      "file": "assets/world/district_panchavati/chunks/chunk_1_3.json",
+      "counts": {
+        "roads": 14,
+        "buildings": 10,
+        "waterways": 0,
+        "landcover": 0,
+        "landmarks": 0,
+        "railways": 0
+      }
+    },
+    {
+      "id": "d_2_0",
+      "cx": 2,
+      "cz": 0,
+      "bounds": {
+        "minX": 0.0,
+        "maxX": 275.0,
+        "minZ": -550.0,
+        "maxZ": -275.0
+      },
+      "file": "assets/world/district_panchavati/chunks/chunk_2_0.json",
+      "counts": {
+        "roads": 19,
+        "buildings": 37,
+        "waterways": 0,
+        "landcover": 3,
+        "landmarks": 3,
+        "railways": 0
+      }
+    },
+    {
+      "id": "d_2_1",
+      "cx": 2,
+      "cz": 1,
+      "bounds": {
+        "minX": 0.0,
+        "maxX": 275.0,
+        "minZ": -275.0,
+        "maxZ": 0.0
+      },
+      "file": "assets/world/district_panchavati/chunks/chunk_2_1.json",
+      "counts": {
+        "roads": 18,
+        "buildings": 58,
+        "waterways": 0,
+        "landcover": 1,
+        "landmarks": 4,
+        "railways": 0
+      }
+    },
+    {
+      "id": "d_2_2",
+      "cx": 2,
+      "cz": 2,
+      "bounds": {
+        "minX": 0.0,
+        "maxX": 275.0,
+        "minZ": 0.0,
+        "maxZ": 275.0
+      },
+      "file": "assets/world/district_panchavati/chunks/chunk_2_2.json",
+      "counts": {
+        "roads": 18,
+        "buildings": 11,
+        "waterways": 1,
+        "landcover": 1,
+        "landmarks": 3,
+        "railways": 0
+      }
+    },
+    {
+      "id": "d_2_3",
+      "cx": 2,
+      "cz": 3,
+      "bounds": {
+        "minX": 0.0,
+        "maxX": 275.0,
+        "minZ": 275.0,
+        "maxZ": 550.0
+      },
+      "file": "assets/world/district_panchavati/chunks/chunk_2_3.json",
+      "counts": {
+        "roads": 6,
+        "buildings": 8,
+        "waterways": 0,
+        "landcover": 1,
+        "landmarks": 0,
+        "railways": 0
+      }
+    },
+    {
+      "id": "d_3_0",
+      "cx": 3,
+      "cz": 0,
+      "bounds": {
+        "minX": 275.0,
+        "maxX": 550.0,
+        "minZ": -550.0,
+        "maxZ": -275.0
+      },
+      "file": "assets/world/district_panchavati/chunks/chunk_3_0.json",
+      "counts": {
+        "roads": 11,
+        "buildings": 15,
+        "waterways": 1,
+        "landcover": 0,
+        "landmarks": 3,
+        "railways": 0
+      }
+    },
+    {
+      "id": "d_3_1",
+      "cx": 3,
+      "cz": 1,
+      "bounds": {
+        "minX": 275.0,
+        "maxX": 550.0,
+        "minZ": -275.0,
+        "maxZ": 0.0
+      },
+      "file": "assets/world/district_panchavati/chunks/chunk_3_1.json",
+      "counts": {
+        "roads": 10,
+        "buildings": 21,
+        "waterways": 0,
+        "landcover": 1,
+        "landmarks": 2,
+        "railways": 0
+      }
+    },
+    {
+      "id": "d_3_2",
+      "cx": 3,
+      "cz": 2,
+      "bounds": {
+        "minX": 275.0,
+        "maxX": 550.0,
+        "minZ": 0.0,
+        "maxZ": 275.0
+      },
+      "file": "assets/world/district_panchavati/chunks/chunk_3_2.json",
+      "counts": {
+        "roads": 12,
+        "buildings": 18,
+        "waterways": 0,
+        "landcover": 0,
+        "landmarks": 0,
+        "railways": 0
+      }
+    },
+    {
+      "id": "d_3_3",
+      "cx": 3,
+      "cz": 3,
+      "bounds": {
+        "minX": 275.0,
+        "maxX": 550.0,
+        "minZ": 275.0,
+        "maxZ": 550.0
+      },
+      "file": "assets/world/district_panchavati/chunks/chunk_3_3.json",
+      "counts": {
+        "roads": 2,
+        "buildings": 3,
+        "waterways": 1,
+        "landcover": 2,
+        "landmarks": 0,
+        "railways": 0
+      }
+    }
+  ]
+}

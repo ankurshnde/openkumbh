@@ -1,0 +1,220 @@
+{
+  "crsSource": "EPSG:4326 (WGS84)",
+  "crsProjected": "EPSG:32643 (WGS84 / UTM Zone 43N)",
+  "originWgs84": {
+    "lon": 73.7935,
+    "lat": 20.0072
+  },
+  "originUtm43n": {
+    "easting": 373792.34,
+    "northing": 2212732.741
+  },
+  "maxRoundTripErrorM": 4.5e-05,
+  "districtSummary": {
+    "boundsM": {
+      "minX": -550.0,
+      "maxX": 550.0,
+      "minZ": -550.0,
+      "maxZ": 550.0
+    },
+    "counts": {
+      "roads": 254,
+      "bridges": 19,
+      "tunnels": 3,
+      "buildings": 418,
+      "waterways": 7,
+      "landcover": 16,
+      "landmarks": 29,
+      "railways": 0
+    },
+    "gradeSeparatedCrossingsSampled": 11
+  },
+  "overviewSummary": {
+    "boundsM": {
+      "minX": -31900.0,
+      "maxX": 11200.0,
+      "minZ": -6200.0,
+      "maxZ": 15300.0
+    },
+    "realSpanKm": [
+      43.1,
+      21.5
+    ],
+    "counts": {
+      "roads": 1729,
+      "bridges": 270,
+      "tunnels": 11,
+      "buildingSamples": 2274,
+      "waterways": 146,
+      "landcover": 234,
+      "landmarks": 17,
+      "railways": 35
+    }
+  },
+  "landmarkChecks": [
+    {
+      "name": "Ramkund (Origin)",
+      "wgs84": [
+        73.79249,
+        20.00726
+      ],
+      "utm43n": [
+        373686.72,
+        2212740.14
+      ],
+      "localM": [
+        -105.6,
+        -7.4
+      ],
+      "roundTripErrorM": 4.5e-05
+    },
+    {
+      "name": "Panchavati",
+      "wgs84": [
+        73.79357,
+        20.00668
+      ],
+      "utm43n": [
+        373799.25,
+        2212675.14
+      ],
+      "localM": [
+        6.9,
+        57.6
+      ],
+      "roundTripErrorM": 4.5e-05
+    },
+    {
+      "name": "Sita Gufa",
+      "wgs84": [
+        73.79616,
+        20.00772
+      ],
+      "utm43n": [
+        374071.04,
+        2212788.29
+      ],
+      "localM": [
+        278.7,
+        -55.6
+      ],
+      "roundTripErrorM": 4.5e-05
+    },
+    {
+      "name": "Tapovan Depot",
+      "wgs84": [
+        73.81439,
+        20.00827
+      ],
+      "utm43n": [
+        375978.65,
+        2212835.56
+      ],
+      "localM": [
+        2186.3,
+        -102.8
+      ],
+      "roundTripErrorM": 4.5e-05
+    },
+    {
+      "name": "Dwarka Circle",
+      "wgs84": [
+        73.79718,
+        19.99372
+      ],
+      "utm43n": [
+        374166.62,
+        2211238.02
+      ],
+      "localM": [
+        374.3,
+        1494.7
+      ],
+      "roundTripErrorM": 4.5e-05
+    },
+    {
+      "name": "Shalimar",
+      "wgs84": [
+        73.78682,
+        20.00053
+      ],
+      "utm43n": [
+        373088.14,
+        2211999.56
+      ],
+      "localM": [
+        -704.2,
+        733.2
+      ],
+      "roundTripErrorM": 4.5e-05
+    },
+    {
+      "name": "Nashik Road Station",
+      "wgs84": [
+        73.84208,
+        19.94806
+      ],
+      "utm43n": [
+        378829.46,
+        2206151.41
+      ],
+      "localM": [
+        5037.1,
+        6581.3
+      ],
+      "roundTripErrorM": 4.5e-05
+    },
+    {
+      "name": "Anjaneri",
+      "wgs84": [
+        73.57147,
+        19.92193
+      ],
+      "utm43n": [
+        350482.79,
+        2203477.32
+      ],
+      "localM": [
+        -23309.6,
+        9255.4
+      ],
+      "roundTripErrorM": 4.5e-05
+    },
+    {
+      "name": "Trimbakeshwar Town",
+      "wgs84": [
+        73.53018,
+        19.93539
+      ],
+      "utm43n": [
+        346173.47,
+        2205004.43
+      ],
+      "localM": [
+        -27618.9,
+        7728.3
+      ],
+      "roundTripErrorM": 4.5e-05
+    },
+    {
+      "name": "Ganga Dwar (Brahmagiri)",
+      "wgs84": [
+        73.51656,
+        19.92809
+      ],
+      "utm43n": [
+        344740.67,
+        2204208.94
+      ],
+      "localM": [
+        -29051.7,
+        8523.8
+      ],
+      "roundTripErrorM": 4.5e-05
+    }
+  ],
+  "attribution": {
+    "osm": "\u00a9 OpenStreetMap contributors (ODbL 1.0) \u2014 Geofabrik Western Zone 2026-12-26",
+    "dem": "Copernicus WorldDEM-30 \u00a9 DLR e.V. 2010-2014 and \u00a9 Airbus Defence and Space GmbH 2014-2018"
+  }
+}

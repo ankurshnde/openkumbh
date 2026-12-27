@@ -1,63 +1,46 @@
-# Open Kumbh — Phase 1 (Panchavati & Ramkund)
+# Open Kumbh — 3D Geospatial World Foundation
 
-An independent, open-source, low-poly **3D browser open-world game** set in Nashik & Trimbakeshwar, built with **TypeScript, Vite, Three.js, and Rapier physics**.
+Independent open-source 3D world foundation for **Nashik & Trimbakeshwar**, built directly from **OpenStreetMap** (`ODbL 1.0`) and **Copernicus GLO-30 DEM** (`EPSG:32643 / UTM Zone 43N`).
 
-> **Important:** This is a fictional simulation prototype, not a live navigation, crowd-safety, or government-endorsed service. All purchases use **virtual INR only**.
+> **Focus:** Pure map, terrain, roads, bridges/tunnels, rivers, railways, buildings, and verified alignment — NPCs and phone gameplay systems are intentionally set aside in `src/sim/` and `src/ui/phone.ts` until the city foundation is locked down.
 
 ## Run Locally
-
-Requires Node.js 18+ (tested with Node 26 LTS) and Python 3.9+ (only needed if re-running the offline asset prep script).
 
 ```bash
 npm install
 npm run dev
 ```
 
-Open the local URL printed by Vite (e.g. `http://127.0.0.1:5173/`).
-
-To produce a production build:
+Open `http://127.0.0.1:5173/`. Production build:
 
 ```bash
 npm run build
-npm run preview
 ```
 
-To regenerate the optimized Panchavati/Ramkund runtime assets from `./Drive Data/` (read-only; never modifies source files):
+Regenerate UTM 43N world chunks from `./Drive Data/` (read-only; never modifies originals):
 
 ```bash
-npm run prepare-data
+python scripts/build_world_foundation.py
 ```
 
-## Controls
+## Projection & Scaling (`WORLD_SCALE`)
 
-- **Desktop:** `WASD` / Arrow keys to walk, `Shift` to jog, mouse drag to orbit camera, scroll wheel to zoom, `E` to interact/collect, `P` to toggle the in-game phone, `Tab` to cycle scenarios.
-- **Mobile / Touch:** Left virtual joystick to move, drag right side to look, tap **Interact** or **Phone** buttons.
+- **Projection:** Exact Transverse Mercator `WGS84 (EPSG:4326) → UTM Zone 43N (EPSG:32643)` (`src/world/projection.ts` + `scripts/build_world_foundation.py`).
+- **Local Origin:** Panchavati / Ramkund (`73.7935°E, 20.0072°N` → `E 373,792.34 m, N 2,212,732.741 m`).
+- **Round-trip accuracy:** `0.000045 m` (`45 µm`) max error across 10 Nashik–Trimbak landmarks (`public/assets/world/alignment_report.json`).
+- **Real directions & elevations preserved** while `WORLD_SCALE` compresses distances for fast Citilinc bus travel:
+  - **Panchavati / Ramkund (`1:1`, `WORLD_SCALE = 1.0`):** `1.1 × 1.1 km`, usable road widths & extruded building proportions preserved (`254` roads, `19` bridges, `3` tunnels, `418` merged extruded buildings, `11` verified grade-separated crossings).
+  - **Nashik ↔ Trimbakeshwar Overview (`43.1 × 21.5 km` real span):**
+    - `1:5` (`WORLD_SCALE = 0.2`): Nashik Rd → Ramkund **`1.66 km`** (~2 min bus), Ramkund → Trimbak **`5.74 km`** (~6 min bus).
+    - `1:10` (`WORLD_SCALE = 0.1`): Nashik Rd → Ramkund **`0.83 km`** (~1 min bus), Ramkund → Trimbak **`2.87 km`** (~3 min bus).
 
-## Phase 1 Gameplay Loop (Single-Thali Consistency)
+## Controls & Modes
 
-1. Start on the **Panchavati / Ramkund** plaza overlooking the Godavari riverfront.
-2. Open the **Phone (`P`) → KumbhDoot** and ask `"Where can I get a thali?"` (or tap the quick **Thali** chip). Follow the golden beacon arrow east to **Annapurna Ghat Kitchen (Fictional)** — seeded with **exactly 1 Vegetarian Thali** (`sku_nashik_road_0011`, overriding `starter_sample.json`'s 72 for Phase 1 testing).
-3. Switch to **Kumbh Bazaar** inside the phone, buy the thali using **virtual INR (`₹95`)**. Stock immediately drops to **SOLD OUT (`0 left`)** in both the phone and on the 3D stall badge.
-4. Walk to the stall and press **`E`** (or tap **Interact**) to collect your order. It enters your satchel, the stall badge updates, and duplicate collection attempts are rejected.
-5. State autosaves to `localStorage`; click **`↺`** in the HUD to reset deterministically.
+- **Top-Down Inspection Mode:** Left-drag to pan, right-drag / Shift-drag / `Q`/`E` to rotate & tilt, scroll wheel to zoom. Live cursor readout displays **UTM 43N `E / N`**, **WGS84 `Lat / Lon`**, and **DEM elevation (m ASL)**.
+- **3rd-Person Walking Mode:** `WASD` / Arrow keys to walk (`Shift` to sprint), drag to orbit, scroll to zoom. Uses Rapier capsule collision against extruded building footprints.
+- **Layers & Separate 2027 Overlay:** Toggle Terrain, Roads, Bridges & Tunnels (`layer ≠ 0`), Buildings, Rivers & Water, Railways, Landmarks, UTM 43N Grid, and **Proposed 2027 (Separate)** reference markers (`Dwarka Phase II U-turns` noted as planned after Kumbh; no invented official alignments).
+- **Verify Report:** Opens the live alignment verification report comparing WGS84, UTM 43N, local offsets, and crossing stats.
 
-## Scenarios
+## Attribution & Data Hygiene
 
-- **Existing:** Real OSM-derived Panchavati/Ramkund roads, buildings, Godavari/Ram Kund water polygons, and Copernicus GLO-30 heightmap.
-- **2027 Projected:** Adds illustrative reference markers from the project register (no invented official alignments). Explicitly notes that **Dwarka Phase II U-turns are planned after Kumbh**.
-- **Festival Sim:** Adds fictional temporary tents, queue barriers, active pilgrim/vendor NPCs, and mock phone commerce.
-
-## Project Structure
-
-- `scripts/prepare_district_data.py` — Offline extractor creating the 2.72 MB chunked runtime bundle in `public/assets/`.
-- `src/sim/` — `SimulationStore`, `starter_sample.json` district binding, and pilgrim FSM (`npcSystem.ts`).
-- `src/world/` — Heightmap terrain, `4×4` chunk streaming + Rapier colliders, GLB props/landmarks, ambient Web Audio SFX.
-- `src/game/` — Three.js engine, camera, kinematic player controller, and unified desktop/touch input.
-- `src/ui/` — HUD + minimap, in-game Smartphone (KumbhDoot / Kumbh Bazaar / Orders / verified external links), touch joystick, styles.
-- `ATTRIBUTIONS.md` — Full ODbL, Copernicus WorldDEM-30, CC0 model, and private-reference exclusion documentation.
-
-## Limitations
-
-- Phase 1 covers one walkable district (Panchavati/Ramkund, `±400 m` chunked grid); Tapovan, Dwarka, Nashik Road, and Trimbakeshwar are future phases.
-- Pedestrian GLBs are static meshes using procedural bob/sway walk cycles.
-- Government approval PDFs, DigiDoot/KumbhDoot reference PDFs, and full GIS archives remain local inside gitignored `Drive Data/` and are never shipped to players.
+See [ATTRIBUTIONS.md](./ATTRIBUTIONS.md). Private reference PDFs and raw GIS archives stay local inside gitignored `Drive Data/` and are never shipped (`public/assets/world/` is **`0.97 MB`** total).
