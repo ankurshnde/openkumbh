@@ -28,6 +28,15 @@ async function bootstrap(): Promise<void> {
       onViewModeChange: (mode) => explorer.setViewMode(mode),
       onLayersChange: (layers) => explorer.setLayers(layers),
       onJump: (target) => explorer.jumpTo(target),
+      onBusRoute: (routeId) => {
+        explorer.bus.selectRoute(routeId);
+        if (explorer.datasetId !== 'nashik_trimbakeshwar_overview') {
+          explorer.setViewMode('bus');
+        }
+      },
+      onBusSpeed: (mult) => explorer.bus.setSpeedMultiplier(mult),
+      onBusPause: () => explorer.bus.togglePause(),
+      onBusReverse: () => explorer.bus.toggleReverse(),
     });
 
     explorer.onWorldLoaded = (id, scale) => {

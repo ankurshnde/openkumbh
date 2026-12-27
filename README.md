@@ -41,6 +41,16 @@ python scripts/build_world_foundation.py
 - **Layers & Separate 2027 Overlay:** Toggle Terrain, Roads, Bridges & Tunnels (`layer ≠ 0`), Buildings, Rivers & Water, Railways, Landmarks, UTM 43N Grid, and **Proposed 2027 (Separate)** reference markers (`Dwarka Phase II U-turns` noted as planned after Kumbh; no invented official alignments).
 - **Verify Report:** Opens the live alignment verification report comparing WGS84, UTM 43N, local offsets, and crossing stats.
 
+## Citilinc Express Bus Routes (`src/world/citilincBus.ts`)
+
+Computed with Dijkstra shortest paths across the **67,037-node real OpenStreetMap road graph** (`scripts/build_bus_routes.py` → `public/assets/world/overview/citilinc_routes.json`, `14.4 KB`):
+
+- **C1 (`Nashik Road ↔ Dwarka ↔ Shalimar ↔ Ramkund`):** `11.44 km` real road (`2.29 km` at `1:5`, `1.14 km` at `1:10`).
+- **C2 (`Ramkund ↔ Shalimar ↔ Anjaneri ↔ Trimbakeshwar`):** `30.63 km` real road (`6.13 km` at `1:5`, `3.06 km` at `1:10`).
+- **C3 (`Ramkund ↔ Tapovan`):** `2.54 km` real road (`0.51 km` at `1:5`, `0.25 km` at `1:10`).
+
+Switch to **`Citilinc Bus`** view mode to ride the chase camera along real roads and Copernicus GLO-30 elevations with **`1× / 3× / 6×`** express speed, **Pause/Resume**, and **Reverse**.
+
 ## Attribution & Data Hygiene
 
 See [ATTRIBUTIONS.md](./ATTRIBUTIONS.md). Private reference PDFs and raw GIS archives stay local inside gitignored `Drive Data/` and are never shipped (`public/assets/world/` is **`0.97 MB`** total).

@@ -12,6 +12,7 @@ import type {
   WorldDatasetId,
 } from '../world/foundationTypes';
 import { GeoWorld, type WorldLabel } from '../world/geoWorld';
+import { CitilincBusSystem, type BusTelemetry } from '../world/citilincBus';
 
 export interface ExplorerTelemetry {
   fps: number;
@@ -22,6 +23,7 @@ export interface ExplorerTelemetry {
   datasetId: WorldDatasetId;
   worldScale: number;
   viewMode: ViewMode;
+  bus: BusTelemetry | null;
   cursor: {
     easting: number;
     northing: number;
@@ -76,6 +78,7 @@ export class MapExplorer {
   readonly camera: THREE.PerspectiveCamera;
 
   world: GeoWorld | null = null;
+  readonly bus = new CitilincBusSystem();
   alignmentReport: AlignmentReport | null = null;
   datasetId: WorldDatasetId = 'district_panchavati';
   worldScale = 1.0;
@@ -90,6 +93,7 @@ export class MapExplorer {
     landmarks: true,
     grid: true,
     proposed2027: false,
+    citilinc: true,
   };
 
   // Top-down / orbit camera state
@@ -214,6 +218,8 @@ export class MapExplorer {
       this.alignmentReport = (await repRes.json()) as AlignmentReport;
     }
 
+    await this.bus.load();
+    this.scene.add(this.bus.group);
     await this.loadDataset('district_panchavati', DEFAULT_WORLD_SCALE.district_panchavati);
 
     (window as unknown as Record<string, unknown>).__openKumbhMap = {
@@ -261,6 +267,8 @@ export class MapExplorer {
       this.walkerZ = 0;
       this.walkCamDist = 110 * Math.max(0.4, newScale / 0.2);
       this.walkerGroup.scale.setScalar(Math.max(4, 18 * newScale / 0.2));
+      this.bus.attachToWorld(this.world);
+      this.bus.group.visible = this.layers.citilinc;
       this.buildPhysics(false);
     } else {
       this.scene.fog = new THREE.FogExp2(0xe3e7ea, 0.00038 / Math.max(0.3, newScale));
@@ -275,6 +283,8 @@ export class MapExplorer {
       this.walkerZ = 15 * newScale;
       this.walkCamDist = 18 * Math.max(0.5, newScale);
       this.walkerGroup.scale.setScalar(Math.max(0.6, newScale));
+      this.bus.group.visible = false;
+      if (this.viewMode === 'bus') this.viewMode = 'topdown';
       this.buildPhysics(true);
     }
 
@@ -312,7 +322,16 @@ export class MapExplorer {
   }
 
   setViewMode(mode: ViewMode): void {
+    if (mode === 'bus' && this.datasetId !== 'nashik_trimbakeshwar_overview') {
+      void this.loadDataset('nashik_trimbakeshwar_overview', DEFAULT_WORLD_SCALE.nashik_trimbakeshwar_overview).then(() => {
+        this.viewMode = 'bus';
+        this.bus.setActive(true);
+        this.bus.group.visible = true;
+      });
+      return;
+    }
     this.viewMode = mode;
+    this.bus.setActive(mode === 'bus');
     this.walkerGroup.visible = mode === 'walk';
     if (mode === 'walk') {
       // Snap walker near current inspection target if inside bounds
@@ -327,7 +346,7 @@ export class MapExplorer {
           );
         }
       }
-    } else {
+    } else if (mode === 'topdown') {
       this.target.set(this.walkerX, 0, this.walkerZ);
     }
   }
@@ -335,6 +354,7 @@ export class MapExplorer {
   setLayers(next: LayerVisibility): void {
     this.layers = { ...next };
     this.world?.applyLayerVisibility(this.layers);
+    this.bus.group.visible = this.datasetId === 'nashik_trimbakeshwar_overview' && this.layers.citilinc;
   }
 
   jumpTo(t: JumpTarget): void {
@@ -479,7 +499,20 @@ export class MapExplorer {
     if (this.keys.has('KeyQ')) this.camYaw += dt * 1.4;
     if (this.keys.has('KeyE')) this.camYaw -= dt * 1.4;
 
-    if (this.viewMode === 'topdown') {
+    // Advance Citilinc bus along real OSM route in overview mode
+    if (this.datasetId === 'nashik_trimbakeshwar_overview') {
+      this.bus.step(dt);
+    }
+
+    if (this.viewMode === 'bus' && this.datasetId === 'nashik_trimbakeshwar_overview') {
+      const bt = this.bus.getTelemetry();
+      const chaseDist = Math.max(150, 560 * this.worldScale);
+      const backX = -Math.sin(bt.yaw) * chaseDist;
+      const backZ = -Math.cos(bt.yaw) * chaseDist;
+      const desired = new THREE.Vector3(bt.x + backX, bt.y + chaseDist * 0.56, bt.z + backZ);
+      this.camera.position.lerp(desired, Math.min(1, dt * 6));
+      this.camera.lookAt(bt.x, bt.y + 10, bt.z);
+    } else if (this.viewMode === 'topdown') {
       if (ix !== 0 || iy !== 0) {
         const sp = this.camDist * 0.72 * dt;
         const sin = Math.sin(this.camYaw);
@@ -556,6 +589,7 @@ export class MapExplorer {
         datasetId: this.datasetId,
         worldScale: this.worldScale,
         viewMode: this.viewMode,
+        bus: this.datasetId === 'nashik_trimbakeshwar_overview' ? this.bus.getTelemetry() : null,
         cursor: this.lastCursorReadout,
         playerAslM: this.world.getElevationAslM(this.walkerX, this.walkerZ),
       });

@@ -1,5 +1,5 @@
 export type WorldDatasetId = 'district_panchavati' | 'nashik_trimbakeshwar_overview';
-export type ViewMode = 'topdown' | 'walk';
+export type ViewMode = 'topdown' | 'walk' | 'bus';
 
 export interface WorldBounds {
   minX: number;
@@ -147,6 +147,7 @@ export interface LayerVisibility {
   landmarks: boolean;
   grid: boolean;
   proposed2027: boolean;
+  citilinc: boolean;
 }
 
 export interface ProposedProjectOverlay {

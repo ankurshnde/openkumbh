@@ -176,6 +176,37 @@ body,
   padding: 5px 8px;
 }
 
+.mf-bus-panel {
+  margin-top: 7px;
+  padding: 8px;
+  border-radius: 9px;
+  background: rgba(240, 253, 250, 0.92);
+  border: 1px solid rgba(13, 148, 136, 0.35);
+  font-size: 11px;
+}
+
+.mf-bus-speed {
+  font-size: 10px;
+  color: #0f766e;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.mf-progress {
+  margin-top: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.12);
+  overflow: hidden;
+}
+
+.mf-progress > div {
+  height: 100%;
+  width: 2%;
+  background: linear-gradient(90deg, #0d9488, #f59e0b);
+  transition: width 0.15s linear;
+}
+
 .mf-layers {
   width: 245px;
   font-size: 11px;

@@ -7,6 +7,10 @@ export interface MapHudCallbacks {
   onViewModeChange: (mode: ViewMode) => void;
   onLayersChange: (layers: LayerVisibility) => void;
   onJump: (target: JumpTarget) => void;
+  onBusRoute: (routeId: string) => void;
+  onBusSpeed: (mult: number) => void;
+  onBusPause: () => boolean;
+  onBusReverse: () => boolean;
 }
 
 export class MapHud {
@@ -15,6 +19,9 @@ export class MapHud {
   private readonly readoutEl: HTMLElement;
   private readonly perfEl: HTMLElement;
   private readonly busHintEl: HTMLElement;
+  private readonly busPanelEl: HTMLElement;
+  private readonly busProgressEl: HTMLElement;
+  private readonly busMetaEl: HTMLElement;
   private readonly reportModal: HTMLElement;
   private readonly scaleBtns: NodeListOf<HTMLButtonElement>;
   private readonly dsBtns: NodeListOf<HTMLButtonElement>;
@@ -44,7 +51,8 @@ export class MapHud {
             <span class="mf-lbl">View</span>
             <div class="mf-seg" id="mode-group">
               <button data-mode="topdown" class="active" type="button">Top-Down</button>
-              <button data-mode="walk" type="button">3rd-Person Walk</button>
+              <button data-mode="walk" type="button">Walk</button>
+              <button data-mode="bus" type="button">Citilinc Bus</button>
             </div>
           </div>
           <div class="mf-row mf-mt">
@@ -57,6 +65,29 @@ export class MapHud {
             </div>
           </div>
           <div class="mf-bus-hint" id="mf-bus-hint"></div>
+          <div class="mf-bus-panel hidden" id="mf-bus-panel">
+            <div class="mf-row mf-between">
+              <strong>Citilinc Express Bus</strong>
+              <span class="mf-bus-speed" id="bus-meta">Next: —</span>
+            </div>
+            <div class="mf-seg mf-mt" id="bus-route-group">
+              <button data-route="C1" class="active" type="button">C1 Nashik Rd</button>
+              <button data-route="C2" type="button">C2 Trimbak</button>
+              <button data-route="C3" type="button">C3 Tapovan</button>
+            </div>
+            <div class="mf-progress"><div id="bus-progress"></div></div>
+            <div class="mf-row mf-between mf-mt">
+              <div class="mf-seg" id="bus-speed-group">
+                <button data-speed="1" type="button">1×</button>
+                <button data-speed="3" class="active" type="button">3×</button>
+                <button data-speed="6" type="button">6×</button>
+              </div>
+              <div class="mf-seg">
+                <button id="bus-pause" type="button">Pause</button>
+                <button id="bus-rev" type="button">Reverse</button>
+              </div>
+            </div>
+          </div>
         </div>
 
         <aside class="mf-card mf-layers" id="mf-layers-panel">
@@ -77,6 +108,7 @@ export class MapHud {
             <label><input type="checkbox" data-layer="water" checked /> Rivers &amp; Water</label>
             <label><input type="checkbox" data-layer="railways" checked /> Railways</label>
             <label><input type="checkbox" data-layer="landmarks" checked /> Landmarks</label>
+            <label><input type="checkbox" data-layer="citilinc" checked /> Citilinc Routes</label>
             <label><input type="checkbox" data-layer="grid" checked /> UTM 43N Grid</label>
             <label class="proposed"><input type="checkbox" data-layer="proposed2027" /> Proposed 2027 (Separate)</label>
           </div>
@@ -111,6 +143,9 @@ export class MapHud {
     this.readoutEl = this.element.querySelector('#mf-readout')!;
     this.perfEl = this.element.querySelector('#mf-perf')!;
     this.busHintEl = this.element.querySelector('#mf-bus-hint')!;
+    this.busPanelEl = this.element.querySelector('#mf-bus-panel')!;
+    this.busProgressEl = this.element.querySelector('#bus-progress')!;
+    this.busMetaEl = this.element.querySelector('#bus-meta')!;
     this.reportModal = this.element.querySelector('#mf-report-modal')!;
     this.dsBtns = this.element.querySelectorAll('[data-ds]');
     this.modeBtns = this.element.querySelectorAll('[data-mode]');
@@ -169,12 +204,37 @@ export class MapHud {
       layersToggle.setAttribute('aria-expanded', String(!collapsed));
     });
 
+    const busPauseBtn = this.element.querySelector('#bus-pause') as HTMLButtonElement;
+    busPauseBtn.addEventListener('click', () => {
+      const paused = this.cb.onBusPause();
+      busPauseBtn.textContent = paused ? 'Resume' : 'Pause';
+    });
+    this.element.querySelector('#bus-rev')!.addEventListener('click', () => {
+      this.cb.onBusReverse();
+    });
+    this.element.querySelectorAll('[data-route]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const rid = (btn as HTMLButtonElement).dataset.route!;
+        this.element.querySelectorAll('[data-route]').forEach((b) => b.classList.toggle('active', b === btn));
+        this.cb.onBusRoute(rid);
+        busPauseBtn.textContent = 'Pause';
+      });
+    });
+    this.element.querySelectorAll('[data-speed]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const mult = Number((btn as HTMLButtonElement).dataset.speed);
+        this.element.querySelectorAll('[data-speed]').forEach((b) => b.classList.toggle('active', b === btn));
+        this.cb.onBusSpeed(mult);
+      });
+    });
+
     this.populateJumpList('district_panchavati');
   }
 
   syncDataset(id: WorldDatasetId, scale: number): void {
     this.dsBtns.forEach((b) => b.classList.toggle('active', b.dataset.ds === id));
     this.scaleBtns.forEach((b) => b.classList.toggle('active', Math.abs(Number(b.dataset.scale) - scale) < 0.01));
+    this.busPanelEl.classList.toggle('hidden', id !== 'nashik_trimbakeshwar_overview');
     this.populateJumpList(id);
 
     // Show compressed corridor travel distances for fast Citilinc bus planning!
@@ -235,6 +295,11 @@ export class MapHud {
   }
 
   updateTelemetry(t: ExplorerTelemetry): void {
+    this.modeBtns.forEach((b) => b.classList.toggle('active', b.dataset.mode === t.viewMode));
+    if (t.bus) {
+      this.busProgressEl.style.width = `${Math.max(2, t.bus.progressPct).toFixed(1)}%`;
+      this.busMetaEl.textContent = `Next: ${t.bus.nextStop} • ${t.bus.distanceRealKm.toFixed(1)}/${t.bus.totalRealKm.toFixed(1)} km • ${t.bus.aslM.toFixed(0)}m ASL`;
+    }
     if (t.cursor) {
       this.readoutEl.textContent = `UTM 43N  E ${t.cursor.easting.toFixed(1)} m  N ${t.cursor.northing.toFixed(1)} m  |  ${t.cursor.lat.toFixed(5)}°N, ${t.cursor.lon.toFixed(5)}°E  |  DEM ${t.cursor.aslM.toFixed(1)} m ASL`;
     }
