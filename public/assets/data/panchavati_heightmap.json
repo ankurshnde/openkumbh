@@ -1,0 +1,17 @@
+{
+  "width": 91,
+  "height": 91,
+  "halfExtentM": 450.0,
+  "originLon": 73.7935,
+  "originLat": 20.0072,
+  "baseElevationM": 567.69,
+  "verticalScale": 0.45,
+  "localMinY": -5.035,
+  "localMaxY": 9.15,
+  "sourceMinM": 556.5,
+  "sourceMaxM": 588.94,
+  "source": "Copernicus GLO-30 2021 release; geographic crop retrieved 2026-12-27",
+  "attribution": "produced using Copernicus WorldDEM-30 \u00a9 DLR e.V. 2010-2014 and \u00a9 Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.",
+  "licence": "https://dataspace.copernicus.eu/explore-data/data-collections/copernicus-contributing-missions/collections-description/COP-DEM",
+  "notes": "Cropped, smoothed, and gently scaled Copernicus GLO-30 DSM for walkable browser gameplay. Not survey-grade."
+}

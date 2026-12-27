@@ -1,0 +1,22 @@
+{
+  "name": "openkumbh",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Independent open-source low-poly 3D browser game set in Nashik and Trimbakeshwar (Phase 1: Panchavati / Ramkund vertical slice).",
+  "type": "module",
+  "scripts": {
+    "prepare-data": "python scripts/prepare_district_data.py",
+    "dev": "vite --port 5173",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --port 4173"
+  },
+  "dependencies": {
+    "@dimforge/rapier3d-compat": "^0.14.0",
+    "three": "^0.170.0"
+  },
+  "devDependencies": {
+    "@types/three": "^0.170.0",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.3"
+  }
+}

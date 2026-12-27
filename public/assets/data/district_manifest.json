@@ -1,0 +1,392 @@
+{
+  "districtId": "panchavati_ramkund",
+  "label": "Panchavati & Ramkund (Nashik)",
+  "crsSource": "EPSG:4326",
+  "projection": "local_metric_east_x_north_negz",
+  "originLon": 73.7935,
+  "originLat": 20.0072,
+  "halfExtentM": 400.0,
+  "gridSize": 4,
+  "chunkSizeM": 200.0,
+  "counts": {
+    "roads": 166,
+    "buildings": 258,
+    "waterways": 6,
+    "landcover": 13,
+    "landmarks": 22,
+    "facilityAreas": 47
+  },
+  "heightmap": {
+    "metaFile": "assets/data/panchavati_heightmap.json",
+    "binFile": "assets/data/panchavati_heightmap.bin",
+    "baseElevationM": 567.69,
+    "verticalScale": 0.45
+  },
+  "chunks": [
+    {
+      "id": "chunk_0_0",
+      "cx": 0,
+      "cz": 0,
+      "bounds": {
+        "minX": -400.0,
+        "maxX": -200.0,
+        "minZ": -400.0,
+        "maxZ": -200.0
+      },
+      "file": "assets/data/chunks/chunk_0_0.json",
+      "counts": {
+        "roads": 8,
+        "buildings": 25,
+        "waterways": 1,
+        "landcover": 3,
+        "landmarks": 0,
+        "facilityAreas": 0
+      }
+    },
+    {
+      "id": "chunk_0_1",
+      "cx": 0,
+      "cz": 1,
+      "bounds": {
+        "minX": -400.0,
+        "maxX": -200.0,
+        "minZ": -200.0,
+        "maxZ": 0.0
+      },
+      "file": "assets/data/chunks/chunk_0_1.json",
+      "counts": {
+        "roads": 18,
+        "buildings": 6,
+        "waterways": 0,
+        "landcover": 2,
+        "landmarks": 2,
+        "facilityAreas": 5
+      }
+    },
+    {
+      "id": "chunk_0_2",
+      "cx": 0,
+      "cz": 2,
+      "bounds": {
+        "minX": -400.0,
+        "maxX": -200.0,
+        "minZ": 0.0,
+        "maxZ": 200.0
+      },
+      "file": "assets/data/chunks/chunk_0_2.json",
+      "counts": {
+        "roads": 9,
+        "buildings": 20,
+        "waterways": 0,
+        "landcover": 0,
+        "landmarks": 3,
+        "facilityAreas": 0
+      }
+    },
+    {
+      "id": "chunk_0_3",
+      "cx": 0,
+      "cz": 3,
+      "bounds": {
+        "minX": -400.0,
+        "maxX": -200.0,
+        "minZ": 200.0,
+        "maxZ": 400.0
+      },
+      "file": "assets/data/chunks/chunk_0_3.json",
+      "counts": {
+        "roads": 15,
+        "buildings": 13,
+        "waterways": 0,
+        "landcover": 0,
+        "landmarks": 0,
+        "facilityAreas": 0
+      }
+    },
+    {
+      "id": "chunk_1_0",
+      "cx": 1,
+      "cz": 0,
+      "bounds": {
+        "minX": -200.0,
+        "maxX": 0.0,
+        "minZ": -400.0,
+        "maxZ": -200.0
+      },
+      "file": "assets/data/chunks/chunk_1_0.json",
+      "counts": {
+        "roads": 7,
+        "buildings": 21,
+        "waterways": 0,
+        "landcover": 0,
+        "landmarks": 1,
+        "facilityAreas": 0
+      }
+    },
+    {
+      "id": "chunk_1_1",
+      "cx": 1,
+      "cz": 1,
+      "bounds": {
+        "minX": -200.0,
+        "maxX": 0.0,
+        "minZ": -200.0,
+        "maxZ": 0.0
+      },
+      "file": "assets/data/chunks/chunk_1_1.json",
+      "counts": {
+        "roads": 14,
+        "buildings": 29,
+        "waterways": 1,
+        "landcover": 1,
+        "landmarks": 4,
+        "facilityAreas": 19
+      }
+    },
+    {
+      "id": "chunk_1_2",
+      "cx": 1,
+      "cz": 2,
+      "bounds": {
+        "minX": -200.0,
+        "maxX": 0.0,
+        "minZ": 0.0,
+        "maxZ": 200.0
+      },
+      "file": "assets/data/chunks/chunk_1_2.json",
+      "counts": {
+        "roads": 23,
+        "buildings": 10,
+        "waterways": 0,
+        "landcover": 0,
+        "landmarks": 1,
+        "facilityAreas": 9
+      }
+    },
+    {
+      "id": "chunk_1_3",
+      "cx": 1,
+      "cz": 3,
+      "bounds": {
+        "minX": -200.0,
+        "maxX": 0.0,
+        "minZ": 200.0,
+        "maxZ": 400.0
+      },
+      "file": "assets/data/chunks/chunk_1_3.json",
+      "counts": {
+        "roads": 8,
+        "buildings": 14,
+        "waterways": 1,
+        "landcover": 0,
+        "landmarks": 1,
+        "facilityAreas": 3
+      }
+    },
+    {
+      "id": "chunk_2_0",
+      "cx": 2,
+      "cz": 0,
+      "bounds": {
+        "minX": 0.0,
+        "maxX": 200.0,
+        "minZ": -400.0,
+        "maxZ": -200.0
+      },
+      "file": "assets/data/chunks/chunk_2_0.json",
+      "counts": {
+        "roads": 10,
+        "buildings": 29,
+        "waterways": 0,
+        "landcover": 1,
+        "landmarks": 1,
+        "facilityAreas": 0
+      }
+    },
+    {
+      "id": "chunk_2_1",
+      "cx": 2,
+      "cz": 1,
+      "bounds": {
+        "minX": 0.0,
+        "maxX": 200.0,
+        "minZ": -200.0,
+        "maxZ": 0.0
+      },
+      "file": "assets/data/chunks/chunk_2_1.json",
+      "counts": {
+        "roads": 15,
+        "buildings": 32,
+        "waterways": 0,
+        "landcover": 0,
+        "landmarks": 4,
+        "facilityAreas": 4
+      }
+    },
+    {
+      "id": "chunk_2_2",
+      "cx": 2,
+      "cz": 2,
+      "bounds": {
+        "minX": 0.0,
+        "maxX": 200.0,
+        "minZ": 0.0,
+        "maxZ": 200.0
+      },
+      "file": "assets/data/chunks/chunk_2_2.json",
+      "counts": {
+        "roads": 12,
+        "buildings": 5,
+        "waterways": 0,
+        "landcover": 0,
+        "landmarks": 3,
+        "facilityAreas": 3
+      }
+    },
+    {
+      "id": "chunk_2_3",
+      "cx": 2,
+      "cz": 3,
+      "bounds": {
+        "minX": 0.0,
+        "maxX": 200.0,
+        "minZ": 200.0,
+        "maxZ": 400.0
+      },
+      "file": "assets/data/chunks/chunk_2_3.json",
+      "counts": {
+        "roads": 5,
+        "buildings": 4,
+        "waterways": 1,
+        "landcover": 1,
+        "landmarks": 0,
+        "facilityAreas": 1
+      }
+    },
+    {
+      "id": "chunk_3_0",
+      "cx": 3,
+      "cz": 0,
+      "bounds": {
+        "minX": 200.0,
+        "maxX": 400.0,
+        "minZ": -400.0,
+        "maxZ": -200.0
+      },
+      "file": "assets/data/chunks/chunk_3_0.json",
+      "counts": {
+        "roads": 8,
+        "buildings": 10,
+        "waterways": 1,
+        "landcover": 0,
+        "landmarks": 0,
+        "facilityAreas": 1
+      }
+    },
+    {
+      "id": "chunk_3_1",
+      "cx": 3,
+      "cz": 1,
+      "bounds": {
+        "minX": 200.0,
+        "maxX": 400.0,
+        "minZ": -200.0,
+        "maxZ": 0.0
+      },
+      "file": "assets/data/chunks/chunk_3_1.json",
+      "counts": {
+        "roads": 4,
+        "buildings": 21,
+        "waterways": 0,
+        "landcover": 2,
+        "landmarks": 2,
+        "facilityAreas": 1
+      }
+    },
+    {
+      "id": "chunk_3_2",
+      "cx": 3,
+      "cz": 2,
+      "bounds": {
+        "minX": 200.0,
+        "maxX": 400.0,
+        "minZ": 0.0,
+        "maxZ": 200.0
+      },
+      "file": "assets/data/chunks/chunk_3_2.json",
+      "counts": {
+        "roads": 7,
+        "buildings": 10,
+        "waterways": 0,
+        "landcover": 1,
+        "landmarks": 0,
+        "facilityAreas": 1
+      }
+    },
+    {
+      "id": "chunk_3_3",
+      "cx": 3,
+      "cz": 3,
+      "bounds": {
+        "minX": 200.0,
+        "maxX": 400.0,
+        "minZ": 200.0,
+        "maxZ": 400.0
+      },
+      "file": "assets/data/chunks/chunk_3_3.json",
+      "counts": {
+        "roads": 3,
+        "buildings": 9,
+        "waterways": 1,
+        "landcover": 2,
+        "landmarks": 0,
+        "facilityAreas": 0
+      }
+    }
+  ],
+  "assets": {
+    "models": [
+      "autorickshaw_placeholder.glb",
+      "bench.glb",
+      "broadleaf_tree_placeholder.glb",
+      "cardboard_box_closed.glb",
+      "city_bus_placeholder.glb",
+      "construction_barrier.glb",
+      "detail_awning.glb",
+      "display_fruit.glb",
+      "female_alternative.glb",
+      "female_casual.glb",
+      "female_dress.glb",
+      "fence_low.glb",
+      "generic_temple_massing.glb",
+      "ghat_steps_module.glb",
+      "low_detail_building_a.glb",
+      "low_detail_building_d.glb",
+      "male_casual.glb",
+      "male_long_sleeve.glb",
+      "male_shirt.glb",
+      "market_stall_placeholder.glb",
+      "plant_bush.glb",
+      "rock_small_a.glb",
+      "sedan.glb",
+      "shopping_basket.glb",
+      "temporary_tent_placeholder.glb",
+      "tree_default.glb",
+      "tree_oak.glb",
+      "tree_palm.glb",
+      "van.glb"
+    ],
+    "sfx": [
+      "bird-chirps-placeholder.wav",
+      "river-placeholder.wav",
+      "single-bell-strike.wav",
+      "wind-placeholder.wav"
+    ]
+  },
+  "attribution": {
+    "osm": "\u00a9 OpenStreetMap contributors (ODbL 1.0) \u2014 Geofabrik Western Zone snapshot 2026-12-26",
+    "dem": "Copernicus WorldDEM-30 \u00a9 DLR e.V. 2010-2014 and \u00a9 Airbus Defence and Space GmbH 2014-2018",
+    "models": "Kenney & Quaternius (CC0 1.0) plus original Open Kumbh procedural blockouts",
+    "simulation": "100% synthetic fictional data (starter_sample.json, seed 202701). Virtual INR only."
+  }
+}

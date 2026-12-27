@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "verified_on": "2026-12-27",
+  "mode": "offline_simulation",
+  "public_release": false,
+  "apps": [
+    {
+      "id": "kumbhdoot",
+      "label": "KumbhDoot",
+      "mock_actions": ["find_facilities", "query_information", "navigate_to_landmark", "check_simulated_events"],
+      "external_url": "https://www.kumbhdoot.org/",
+      "external_label": "Learn about KumbhDoot",
+      "official_information_url": "https://simhasthamahakumbh.maharashtra.gov.in/",
+      "production_deep_link": null,
+      "production_api": null,
+      "status": "public project website verified; live app deep link not confirmed"
+    },
+    {
+      "id": "kumbhbazaar",
+      "label": "Kumbh Bazaar",
+      "mock_actions": ["discover_vendor", "compare_products", "reserve_mock_order", "collect_mock_order"],
+      "external_url": "https://kumbhlabs.org/kumbhbazaar",
+      "external_label": "Explore Kumbh Bazaar research",
+      "production_deep_link": null,
+      "production_api": null,
+      "status": "public research page verified; production marketplace link not confirmed"
+    }
+  ],
+  "future": [
+    {"id": "digidoot", "reference": "https://digidoot.in/", "status": "research context only"},
+    {"id": "dora", "reference": "https://dora.dootlabs.org/", "status": "not independently verified; disabled"},
+    {"id": "ondc", "reference": "https://ondc.org/", "status": "future integration only; no production transaction"}
+  ]
+}
