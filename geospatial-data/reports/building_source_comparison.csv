@@ -1,0 +1,6 @@
+source_name,building_count,share_pct
+overture:Google Open Buildings,112823,56.73
+overture:OpenStreetMap,33296,16.74
+overture:Microsoft ML Buildings,23647,11.89
+microsoft_ml_standalone,17774,8.94
+overture:OpenStreetMap+osm_tags,11334,5.7

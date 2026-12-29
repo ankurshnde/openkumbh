@@ -22,3 +22,7 @@ Thumbs.db
 # Python cache
 __pycache__/
 *.pyc
+
+# Large raw & intermediate geospatial caches (regenerable via scripts/)
+geospatial-data/raw/
+geospatial-data/processed/buildings/*.parquet

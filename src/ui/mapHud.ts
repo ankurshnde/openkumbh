@@ -1,5 +1,6 @@
-import { DISTRICT_JUMP_TARGETS, OVERVIEW_JUMP_TARGETS, type ExplorerTelemetry, type JumpTarget } from '../game/mapExplorer';
-import type { AlignmentReport, LayerVisibility, ViewMode, WorldDatasetId } from '../world/foundationTypes';
+import { CITY_JUMP_TARGETS, DISTRICT_JUMP_TARGETS, OVERVIEW_JUMP_TARGETS, type ExplorerTelemetry, type JumpTarget } from '../game/mapExplorer';
+import type { AlignmentReport, BuildingInspectionInfo, LayerVisibility, PilgrimageLocation, ViewMode, WorldDatasetId } from '../world/foundationTypes';
+import type { BusCameraMode, BusVehicleState } from '../world/citilincBus';
 
 export interface MapHudCallbacks {
   onDatasetChange: (id: WorldDatasetId, scale: number) => void;
@@ -7,10 +8,17 @@ export interface MapHudCallbacks {
   onViewModeChange: (mode: ViewMode) => void;
   onLayersChange: (layers: LayerVisibility) => void;
   onJump: (target: JumpTarget) => void;
+  onResetCamera: () => void;
+  onCorridorFly: () => boolean;
+  onLocationPick: (loc: PilgrimageLocation) => void;
+  onCategoryFilter: (cats: Set<string>) => void;
   onBusRoute: (routeId: string) => void;
   onBusSpeed: (mult: number) => void;
   onBusPause: () => boolean;
   onBusReverse: () => boolean;
+  onBoardBus: (busId?: string) => void;
+  onExitBus: () => void;
+  onBusCameraMode: (mode: BusCameraMode) => void;
 }
 
 export class MapHud {
@@ -22,12 +30,15 @@ export class MapHud {
   private readonly busPanelEl: HTMLElement;
   private readonly busProgressEl: HTMLElement;
   private readonly busMetaEl: HTMLElement;
+  private readonly bldgPanelEl: HTMLElement;
+  private readonly bldgBodyEl: HTMLElement;
   private readonly reportModal: HTMLElement;
   private readonly scaleBtns: NodeListOf<HTMLButtonElement>;
   private readonly dsBtns: NodeListOf<HTMLButtonElement>;
   private readonly modeBtns: NodeListOf<HTMLButtonElement>;
   private readonly cb: MapHudCallbacks;
   private layers: LayerVisibility;
+  private allLocations: PilgrimageLocation[] = [];
 
   constructor(initialLayers: LayerVisibility, cb: MapHudCallbacks) {
     this.layers = { ...initialLayers };
@@ -42,10 +53,11 @@ export class MapHud {
             <strong>Open Kumbh</strong>
             <span class="mf-pill">UTM 43N • EPSG:32643</span>
           </div>
-          <div class="mf-sub">3D Geospatial Foundation (No NPCs / Pure OSM + DEM)</div>
+          <div class="mf-sub">3D Digital Twin • Nashik Municipal Corporation (Overture + OSM + Copernicus DEM)</div>
           <div class="mf-seg" id="ds-group">
-            <button data-ds="district_panchavati" class="active" type="button">Panchavati 1:1</button>
-            <button data-ds="nashik_trimbakeshwar_overview" type="button">Nashik–Trimbak Overview</button>
+            <button data-ds="nashik_city" class="active" type="button">Nashik City 3D</button>
+            <button data-ds="district_panchavati" type="button">Panchavati 1:1</button>
+            <button data-ds="nashik_trimbakeshwar_overview" type="button">Trimbak Overview</button>
           </div>
           <div class="mf-row mf-mt">
             <span class="mf-lbl">View</span>
@@ -65,9 +77,9 @@ export class MapHud {
             </div>
           </div>
           <div class="mf-bus-hint" id="mf-bus-hint"></div>
-          <div class="mf-bus-panel hidden" id="mf-bus-panel">
+          <div class="mf-bus-panel" id="mf-bus-panel">
             <div class="mf-row mf-between">
-              <strong>Citilinc Express Bus</strong>
+              <strong>CityLink Bus <span class="mf-pill" id="bus-status-pill">SIMULATION</span></strong>
               <span class="mf-bus-speed" id="bus-meta">Next: —</span>
             </div>
             <div class="mf-seg mf-mt" id="bus-route-group">
@@ -78,14 +90,23 @@ export class MapHud {
             <div class="mf-progress"><div id="bus-progress"></div></div>
             <div class="mf-row mf-between mf-mt">
               <div class="mf-seg" id="bus-speed-group">
-                <button data-speed="1" type="button">1×</button>
-                <button data-speed="3" class="active" type="button">3×</button>
+                <button data-speed="1" class="active" type="button">1×</button>
+                <button data-speed="3" type="button">3×</button>
                 <button data-speed="6" type="button">6×</button>
               </div>
               <div class="mf-seg">
                 <button id="bus-pause" type="button">Pause</button>
                 <button id="bus-rev" type="button">Reverse</button>
+                <button id="btn-board-bus" type="button" style="background:#0d9488;color:#fff">Board Bus</button>
               </div>
+            </div>
+            <div class="mf-seg mf-mt" id="bus-cam-group">
+              <button data-buscam="seat" class="active" type="button">Seat</button>
+              <button data-buscam="windshield" type="button">Front</button>
+              <button data-buscam="side" type="button">Side</button>
+              <button data-buscam="rear" type="button">Rear</button>
+              <button data-buscam="follow" type="button">Follow</button>
+              <button data-buscam="aerial" type="button">Aerial</button>
             </div>
           </div>
         </div>
@@ -94,22 +115,32 @@ export class MapHud {
           <div class="mf-row mf-between">
             <strong>Layers &amp; Alignment</strong>
             <div class="mf-row" style="gap:4px">
+              <button class="mf-btn-sm" id="btn-fly-corridor" type="button" title="Fly Nashik Rd to Trimbakeshwar">Fly Corridor</button>
+              <button class="mf-btn-sm" id="btn-reset-cam" type="button" title="Reset Camera">Reset</button>
+              <button class="mf-btn-sm" id="btn-fullscreen" type="button" title="Toggle Fullscreen">Full</button>
               <button class="mf-btn-sm" id="btn-report" type="button">Verify</button>
               <button class="mf-btn-sm" id="btn-layers-toggle" type="button" aria-expanded="true" title="Collapse/expand layers">Hide</button>
             </div>
           </div>
           <div id="mf-layers-body">
+          <div class="mf-search-wrap">
+            <input id="mf-search" type="search" placeholder="Search temple, ghat, akhada, station…" autocomplete="off" />
+            <div id="mf-search-results" class="mf-search-results hidden"></div>
+          </div>
           <select id="mf-jump" aria-label="Jump to landmark"></select>
           <div class="mf-checks">
+            <label><input type="checkbox" data-layer="pilgrimageCorridor" checked /> Pilgrimage Corridor (400m)</label>
             <label><input type="checkbox" data-layer="terrain" checked /> Terrain (DEM)</label>
             <label><input type="checkbox" data-layer="roads" checked /> Roads (OSM)</label>
             <label><input type="checkbox" data-layer="bridgesTunnels" checked /> Bridges &amp; Tunnels (layer ≠ 0)</label>
             <label><input type="checkbox" data-layer="buildings" checked /> Buildings</label>
             <label><input type="checkbox" data-layer="water" checked /> Rivers &amp; Water</label>
+            <label><input type="checkbox" data-layer="greenSpaces" checked /> Parks &amp; Green Spaces</label>
             <label><input type="checkbox" data-layer="railways" checked /> Railways</label>
             <label><input type="checkbox" data-layer="landmarks" checked /> Landmarks</label>
             <label><input type="checkbox" data-layer="citilinc" checked /> Citilinc Routes</label>
             <label><input type="checkbox" data-layer="grid" checked /> UTM 43N Grid</label>
+            <label><input type="checkbox" data-layer="coverage" /> City Coverage Grid</label>
             <label class="proposed"><input type="checkbox" data-layer="proposed2027" /> Proposed 2027 (Separate)</label>
           </div>
           <div class="mf-legend">
@@ -127,6 +158,14 @@ export class MapHud {
         <div class="mf-card mf-coords" id="mf-readout">Move cursor over map for UTM 43N coordinates</div>
         <div class="mf-card mf-perf" id="mf-perf">-- FPS</div>
       </footer>
+
+      <div class="mf-card mf-bldg-panel hidden" id="mf-bldg-panel">
+        <div class="mf-row mf-between">
+          <strong>Building Inspector</strong>
+          <button class="mf-btn-sm" id="btn-bldg-close" type="button">×</button>
+        </div>
+        <div id="mf-bldg-body" class="mf-bldg-body"></div>
+      </div>
 
       <div class="mf-modal hidden" id="mf-report-modal">
         <div class="mf-modal-card" role="dialog" aria-label="Alignment Verification Report">
@@ -146,7 +185,12 @@ export class MapHud {
     this.busPanelEl = this.element.querySelector('#mf-bus-panel')!;
     this.busProgressEl = this.element.querySelector('#bus-progress')!;
     this.busMetaEl = this.element.querySelector('#bus-meta')!;
+    this.bldgPanelEl = this.element.querySelector('#mf-bldg-panel')!;
+    this.bldgBodyEl = this.element.querySelector('#mf-bldg-body')!;
     this.reportModal = this.element.querySelector('#mf-report-modal')!;
+    this.element.querySelector('#btn-bldg-close')!.addEventListener('click', () => {
+      this.bldgPanelEl.classList.add('hidden');
+    });
     this.dsBtns = this.element.querySelectorAll('[data-ds]');
     this.modeBtns = this.element.querySelectorAll('[data-mode]');
     this.scaleBtns = this.element.querySelectorAll('[data-scale]');
@@ -184,6 +228,52 @@ export class MapHud {
       });
     });
 
+    const flyBtn = this.element.querySelector('#btn-fly-corridor') as HTMLButtonElement;
+    flyBtn.addEventListener('click', () => {
+      const active = this.cb.onCorridorFly();
+      flyBtn.textContent = active ? 'Stop Fly' : 'Fly Corridor';
+    });
+
+    const searchInp = this.element.querySelector('#mf-search') as HTMLInputElement;
+    const searchRes = this.element.querySelector('#mf-search-results')!;
+    searchInp.addEventListener('input', () => {
+      const q = searchInp.value.trim().toLowerCase();
+      if (q.length < 2) {
+        searchRes.classList.add('hidden');
+        searchRes.innerHTML = '';
+        return;
+      }
+      const hits = this.allLocations.filter((l) => l.name.toLowerCase().includes(q) || l.category.toLowerCase().includes(q)).slice(0, 8);
+      if (hits.length === 0) {
+        searchRes.classList.add('hidden');
+        return;
+      }
+      searchRes.classList.remove('hidden');
+      searchRes.innerHTML = '';
+      for (const h of hits) {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'mf-search-item';
+        b.innerHTML = `<span>${h.name}</span><small>${h.category} • Zone ${h.zone}</small>`;
+        b.addEventListener('click', () => {
+          searchRes.classList.add('hidden');
+          searchInp.value = h.name;
+          this.cb.onLocationPick(h);
+        });
+        searchRes.appendChild(b);
+      }
+    });
+
+    this.element.querySelector('#btn-reset-cam')!.addEventListener('click', () => {
+      this.cb.onResetCamera();
+    });
+    this.element.querySelector('#btn-fullscreen')!.addEventListener('click', () => {
+      if (!document.fullscreenElement) {
+        void document.documentElement.requestFullscreen();
+      } else {
+        void document.exitFullscreen();
+      }
+    });
     this.element.querySelector('#btn-report')!.addEventListener('click', () => {
       this.reportModal.classList.remove('hidden');
     });
@@ -220,6 +310,28 @@ export class MapHud {
         busPauseBtn.textContent = 'Pause';
       });
     });
+    const boardBtn = this.element.querySelector('#btn-board-bus') as HTMLButtonElement;
+    boardBtn.addEventListener('click', () => {
+      if (boardBtn.dataset.boarded === '1') {
+        boardBtn.dataset.boarded = '0';
+        boardBtn.textContent = 'Board Bus';
+        this.cb.onExitBus();
+      } else {
+        boardBtn.dataset.boarded = '1';
+        boardBtn.textContent = 'Exit Bus';
+        this.cb.onBoardBus();
+      }
+    });
+    this.element.querySelectorAll('[data-buscam]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const mode = (btn as HTMLButtonElement).dataset.buscam as BusCameraMode;
+        this.element.querySelectorAll('[data-buscam]').forEach((b) => b.classList.toggle('active', b === btn));
+        boardBtn.dataset.boarded = '1';
+        boardBtn.textContent = 'Exit Bus';
+        this.cb.onBusCameraMode(mode);
+      });
+    });
+
     this.element.querySelectorAll('[data-speed]').forEach((btn) => {
       btn.addEventListener('click', () => {
         const mult = Number((btn as HTMLButtonElement).dataset.speed);
@@ -234,7 +346,7 @@ export class MapHud {
   syncDataset(id: WorldDatasetId, scale: number): void {
     this.dsBtns.forEach((b) => b.classList.toggle('active', b.dataset.ds === id));
     this.scaleBtns.forEach((b) => b.classList.toggle('active', Math.abs(Number(b.dataset.scale) - scale) < 0.01));
-    this.busPanelEl.classList.toggle('hidden', id !== 'nashik_trimbakeshwar_overview');
+    this.busPanelEl.classList.toggle('hidden', id === 'district_panchavati');
     this.populateJumpList(id);
 
     // Show compressed corridor travel distances for fast Citilinc bus planning!
@@ -244,11 +356,85 @@ export class MapHud {
     this.busHintEl.textContent =
       id === 'nashik_trimbakeshwar_overview'
         ? `Scale 1:${Math.round(1 / scale)} • Real bearings & DEM preserved • Nashik Rd→Ramkund: ${(nrToRamM / 1000).toFixed(2)} km (~${Math.max(1, Math.round(nrToRamM / busSpeedMps / 60))}m bus) • Ramkund→Trimbak: ${(ramToTriM / 1000).toFixed(2)} km (~${Math.max(1, Math.round(ramToTriM / busSpeedMps / 60))}m bus)`
-        : `District 1:${Math.round(1 / scale)} • Usable road widths & building proportions preserved (19 bridges, 3 tunnels, 11 grade-sep crossings)`;
+        : id === 'nashik_city'
+          ? `Nashik City 3D (1:${Math.round(1 / scale)}) • 226,848 buildings • Streamed 1 km² tiles • Click any building to inspect`
+          : `District 1:${Math.round(1 / scale)} • Usable road widths & building proportions preserved (19 bridges, 3 tunnels, 11 grade-sep crossings)`;
+  }
+
+  showBusInfo(bus: BusVehicleState): void {
+    this.bldgPanelEl.classList.remove('hidden');
+    this.bldgBodyEl.innerHTML = `
+      <div class="mf-bldg-title">CityLink ${bus.fleetNo} (${bus.status})</div>
+      <div class="mf-bldg-grid">
+        <span>Route</span><strong>${bus.routeId} — ${bus.routeName}</strong>
+        <span>Speed</span><strong>${bus.speedKmh.toFixed(0)} km/h</strong>
+        <span>Next Stop</span><strong>${bus.nextStop} (~${bus.etaMin} min)</strong>
+        <span>Progress</span><strong>${bus.progressPct.toFixed(1)}%</strong>
+        <span>Feed Mode</span><strong>${bus.status} (Official GTFS-RT not public)</strong>
+      </div>
+      <button id="btn-panel-board" type="button" style="margin-top:8px;width:100%;padding:6px;border:0;border-radius:6px;background:#0d9488;color:#fff;font-weight:600;cursor:pointer">Board Bus (3D Interior)</button>
+    `;
+    this.bldgBodyEl.querySelector('#btn-panel-board')?.addEventListener('click', () => {
+      const boardBtn = this.element.querySelector('#btn-board-bus') as HTMLButtonElement | null;
+      if (boardBtn) {
+        boardBtn.dataset.boarded = '1';
+        boardBtn.textContent = 'Exit Bus';
+      }
+      this.cb.onBoardBus(bus.busId);
+    });
+  }
+
+  setPilgrimageLocations(locs: PilgrimageLocation[]): void {
+    this.allLocations = locs;
+  }
+
+  showLocationInfo(loc: PilgrimageLocation): void {
+    this.bldgPanelEl.classList.remove('hidden');
+    this.bldgBodyEl.innerHTML = `
+      <div class="mf-bldg-title">${loc.name}</div>
+      <div class="mf-bldg-grid">
+        <span>Category</span><strong>${loc.category} (Zone ${loc.zone})</strong>
+        <span>Status</span><strong>${loc.status === 'proposed' ? 'Proposed / Unverified' : 'Verified Existing'}</strong>
+        <span>Coords</span><strong>${loc.lat.toFixed(5)}°N, ${loc.lon.toFixed(5)}°E</strong>
+        <span>Details</span><strong>${loc.description}</strong>
+        <span>Source</span><strong>${loc.source}</strong>
+      </div>
+    `;
+  }
+
+  showBuildingInfo(info: BuildingInspectionInfo | null): void {
+    if (!info) {
+      this.bldgPanelEl.classList.add('hidden');
+      return;
+    }
+    this.bldgPanelEl.classList.remove('hidden');
+    const verBadge =
+      info.verificationStatus === 'source_provided'
+        ? 'Verified (Source)'
+        : info.verificationStatus === 'estimated_from_levels'
+          ? 'Estimated (Floors × Floor Height)'
+          : 'Estimated (Type/Area Heuristic)';
+    this.bldgBodyEl.innerHTML = `
+      <div class="mf-bldg-title">${info.name ?? 'Unnamed Building'}</div>
+      <div class="mf-bldg-grid">
+        <span>Type</span><strong>${info.buildingType} (${info.buildingSubtype})</strong>
+        <span>Height</span><strong>${info.heightM.toFixed(1)} m</strong>
+        <span>Floors</span><strong>${info.levels !== null ? info.levels : 'Unknown'}</strong>
+        <span>Roof</span><strong>${info.roofType} (${info.roofMaterial})</strong>
+        <span>Facade</span><strong>${info.facadeMaterial} (Procedural visual enhancement)</strong>
+        <span>Source</span><strong>${info.sourceName}</strong>
+        <span>Height Status</span><strong>${verBadge}</strong>
+      </div>
+    `;
   }
 
   private populateJumpList(id: WorldDatasetId): void {
-    const list = id === 'nashik_trimbakeshwar_overview' ? OVERVIEW_JUMP_TARGETS : DISTRICT_JUMP_TARGETS;
+    const list =
+      id === 'nashik_trimbakeshwar_overview'
+        ? OVERVIEW_JUMP_TARGETS
+        : id === 'nashik_city'
+          ? CITY_JUMP_TARGETS
+          : DISTRICT_JUMP_TARGETS;
     this.jumpSelect.innerHTML = `<option value="">Jump to landmark…</option>`;
     for (const t of list) {
       const opt = document.createElement('option');

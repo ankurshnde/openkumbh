@@ -1,0 +1,36 @@
+{
+  "generated_at": "2026-12-28T11:06:40.817605+00:00",
+  "elapsed_s": 183.98,
+  "input_overture_count": 253586,
+  "input_osm_tagged_count": 11379,
+  "osm_matched_to_overture": 11334,
+  "osm_added_new": 0,
+  "outside_provisional_nmc_boundary": 69752,
+  "invalid_repaired": 0,
+  "invalid_dropped": 9,
+  "duplicate_ids_removed": 2725,
+  "duplicate_geometries_removed": 0,
+  "final_consolidated_buildings": 198874,
+  "by_source": {
+    "overture:Google Open Buildings": 112823,
+    "overture:Microsoft ML Buildings": 23647,
+    "overture:OpenStreetMap": 33296,
+    "overture:OpenStreetMap+osm_tags": 11334,
+    "microsoft_ml_standalone": 17774
+  },
+  "by_building_type": {
+    "residential": 185264,
+    "commercial": 3120,
+    "industrial": 10387,
+    "public": 40,
+    "religious": 56,
+    "transportation": 7
+  },
+  "by_verification_status": {
+    "estimated_heuristic": 189091,
+    "estimated_from_levels": 9747,
+    "source_provided": 36
+  },
+  "output_parquet": "geospatial-data\\processed\\buildings\\nashik_buildings.parquet",
+  "output_size_bytes": 24714873
+}

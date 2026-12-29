@@ -1,4 +1,4 @@
-export type WorldDatasetId = 'district_panchavati' | 'nashik_trimbakeshwar_overview';
+export type WorldDatasetId = 'district_panchavati' | 'nashik_trimbakeshwar_overview' | 'nashik_city';
 export type ViewMode = 'topdown' | 'walk' | 'bus';
 
 export interface WorldBounds {
@@ -20,9 +20,50 @@ export interface FoundationRoad {
 
 export interface FoundationBuilding {
   id: string | null;
-  type: string;
-  height: number | null;
+  type?: string;
+  height?: number | null;
+  // Compact nashik_city attributes
+  n?: string | null;
+  t?: string;
+  st?: string;
+  h?: number;
+  lvl?: number | null;
+  rt?: string;
+  rm?: string;
+  fm?: string;
+  vs?: string;
+  src?: string;
   ring: [number, number][];
+}
+
+export interface BuildingInspectionInfo {
+  id: string;
+  name: string | null;
+  buildingType: string;
+  buildingSubtype: string;
+  heightM: number;
+  levels: number | null;
+  roofType: string;
+  roofMaterial: string;
+  facadeMaterial: string;
+  verificationStatus: string;
+  sourceName: string;
+}
+
+export interface CoverageTileInfo {
+  tile_id: string;
+  local_bounds_m: WorldBounds;
+  building_count: number;
+  density_per_km2: number;
+  coverage_status: 'dense' | 'moderate' | 'sparse' | 'missing';
+}
+
+export interface CityCoverageGrid {
+  generated_at: string;
+  nmc_area_km2: number;
+  total_buildings: number;
+  tile_size_m: number;
+  tiles: CoverageTileInfo[];
 }
 
 export interface FoundationWaterway {
@@ -80,6 +121,10 @@ export interface FoundationManifest {
   id: WorldDatasetId;
   label: string;
   defaultWorldScale: number;
+  isStreamedCity?: boolean;
+  tileSizeM?: number;
+  backboneFile?: string;
+  coverageFile?: string;
   bounds: WorldBounds;
   gridCols: number;
   gridRows: number;
@@ -137,17 +182,35 @@ export interface AlignmentReport {
   };
 }
 
+export interface PilgrimageLocation {
+  id: string;
+  name: string;
+  category: string;
+  zone: 'A' | 'B' | 'C';
+  minZoomLevel: 1 | 2 | 3;
+  lon: number;
+  lat: number;
+  localX: number;
+  localZ: number;
+  status: 'existing' | 'proposed';
+  description: string;
+  source: string;
+}
+
 export interface LayerVisibility {
   terrain: boolean;
   roads: boolean;
   bridgesTunnels: boolean;
   buildings: boolean;
   water: boolean;
+  greenSpaces: boolean;
   railways: boolean;
   landmarks: boolean;
   grid: boolean;
   proposed2027: boolean;
   citilinc: boolean;
+  coverage: boolean;
+  pilgrimageCorridor: boolean;
 }
 
 export interface ProposedProjectOverlay {

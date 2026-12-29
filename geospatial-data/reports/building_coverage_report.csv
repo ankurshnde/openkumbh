@@ -1,0 +1,361 @@
+tile_id,study_area_km2,building_count,density_per_km2,coverage_status,known_height_count,known_levels_count,estimated_height_count,road_segments,water_features,primary_source
+tile_-32_5,0.282,28,99.4,moderate,0,0,28,0,0,overture:Google Open Buildings
+tile_-32_6,0.291,127,437.0,dense,0,0,127,0,0,overture:Google Open Buildings
+tile_-32_7,0.3,37,123.5,moderate,0,0,37,0,0,overture:Google Open Buildings
+tile_-32_8,0.309,0,0.0,missing,0,0,0,0,0,none
+tile_-32_9,0.317,1,3.1,sparse,0,0,1,0,0,overture:Google Open Buildings
+tile_-32_10,0.326,0,0.0,missing,0,0,0,0,0,none
+tile_-32_11,0.205,0,0.0,missing,0,0,0,0,0,none
+tile_-31_5,1.0,115,115.0,moderate,0,0,115,0,0,overture:Google Open Buildings
+tile_-31_6,1.0,64,64.0,moderate,0,0,64,0,0,overture:Google Open Buildings
+tile_-31_7,1.0,51,51.0,moderate,0,0,51,0,0,overture:Google Open Buildings
+tile_-31_8,1.0,87,87.0,moderate,0,0,87,0,0,overture:Google Open Buildings
+tile_-31_9,1.0,93,93.0,moderate,0,0,93,0,0,overture:Google Open Buildings
+tile_-31_10,1.0,29,29.0,sparse,0,0,29,0,0,overture:Google Open Buildings
+tile_-31_11,0.62,0,0.0,missing,0,0,0,0,0,none
+tile_-30_5,1.0,176,176.0,moderate,0,0,176,0,0,overture:Google Open Buildings
+tile_-30_6,1.0,45,45.0,moderate,0,0,45,0,0,overture:Google Open Buildings
+tile_-30_7,1.0,119,119.0,moderate,0,0,119,0,0,overture:Google Open Buildings
+tile_-30_8,1.0,34,34.0,sparse,0,0,34,0,0,overture:Google Open Buildings
+tile_-30_9,1.0,15,15.0,sparse,0,0,15,0,0,overture:Google Open Buildings
+tile_-30_10,1.0,1,1.0,sparse,0,0,1,0,0,overture:Google Open Buildings
+tile_-30_11,0.629,0,0.0,missing,0,0,0,0,0,none
+tile_-29_5,1.0,62,62.0,moderate,0,0,62,0,0,overture:Google Open Buildings
+tile_-29_6,1.0,65,65.0,moderate,0,0,65,0,0,overture:Google Open Buildings
+tile_-29_7,1.0,394,394.0,dense,0,0,394,0,0,overture:Google Open Buildings
+tile_-29_8,1.0,275,275.0,moderate,0,0,275,0,0,overture:Google Open Buildings
+tile_-29_9,1.0,26,26.0,sparse,0,0,26,0,0,overture:Google Open Buildings
+tile_-29_10,1.0,1,1.0,sparse,0,0,1,0,0,overture:Google Open Buildings
+tile_-29_11,0.638,35,54.9,moderate,0,0,35,0,0,overture:Google Open Buildings
+tile_-28_5,0.995,16,16.1,sparse,0,0,16,0,0,overture:Google Open Buildings
+tile_-28_6,1.0,151,151.0,moderate,0,0,151,0,0,overture:Google Open Buildings
+tile_-28_7,1.0,1124,1124.0,dense,0,0,1124,0,0,overture:Google Open Buildings
+tile_-28_8,1.0,802,802.0,dense,0,0,802,0,0,overture:Google Open Buildings
+tile_-28_9,1.0,19,19.0,sparse,0,0,19,0,0,overture:Google Open Buildings
+tile_-28_10,1.0,6,6.0,sparse,0,0,6,0,0,overture:Google Open Buildings
+tile_-28_11,0.646,47,72.7,moderate,0,0,47,0,0,overture:Google Open Buildings
+tile_-27_5,0.987,32,32.4,sparse,0,0,32,0,0,overture:Google Open Buildings
+tile_-27_6,1.0,64,64.0,moderate,0,0,64,0,0,overture:Google Open Buildings
+tile_-27_7,1.0,395,395.0,dense,0,0,395,0,0,overture:Google Open Buildings
+tile_-27_8,1.0,27,27.0,sparse,0,0,27,0,0,overture:Google Open Buildings
+tile_-27_9,1.0,17,17.0,sparse,0,0,17,0,0,overture:Google Open Buildings
+tile_-27_10,1.0,8,8.0,sparse,0,0,8,0,0,overture:Google Open Buildings
+tile_-27_11,0.655,78,119.0,moderate,0,0,78,0,0,overture:Google Open Buildings
+tile_-26_5,0.978,44,45.0,moderate,0,0,44,0,0,overture:Google Open Buildings
+tile_-26_6,1.0,150,150.0,moderate,0,0,150,0,0,overture:Google Open Buildings
+tile_-26_7,1.0,354,354.0,dense,0,0,354,0,0,overture:Google Open Buildings
+tile_-26_8,1.0,55,55.0,moderate,0,0,55,0,0,overture:Google Open Buildings
+tile_-26_9,1.0,52,52.0,moderate,0,0,52,0,0,overture:Google Open Buildings
+tile_-26_10,1.0,57,57.0,moderate,0,0,57,0,0,overture:Google Open Buildings
+tile_-26_11,0.664,115,173.2,moderate,0,0,115,0,0,overture:Google Open Buildings
+tile_-25_5,0.969,105,108.4,moderate,0,0,105,0,0,overture:Google Open Buildings
+tile_-25_6,1.0,148,148.0,moderate,0,0,148,0,0,overture:Google Open Buildings
+tile_-25_7,1.0,203,203.0,moderate,0,0,203,0,0,overture:Google Open Buildings
+tile_-25_8,1.0,25,25.0,sparse,0,0,25,0,0,overture:Google Open Buildings
+tile_-25_9,1.0,18,18.0,sparse,0,0,18,0,0,overture:Google Open Buildings
+tile_-25_10,1.0,0,0.0,missing,0,0,0,0,0,none
+tile_-25_11,0.67,11,16.4,sparse,0,0,11,0,0,overture:Google Open Buildings
+tile_-24_5,0.281,45,159.9,moderate,0,0,45,0,0,overture:Google Open Buildings
+tile_-24_6,0.191,28,146.9,moderate,0,0,28,0,0,overture:Google Open Buildings
+tile_-23_5,0.328,83,252.7,moderate,0,0,83,0,0,overture:Google Open Buildings
+tile_-23_6,0.075,22,293.9,moderate,0,0,22,0,0,overture:Google Open Buildings
+tile_-22_5,0.335,84,250.6,moderate,0,0,84,0,0,overture:Google Open Buildings
+tile_-22_6,0.511,451,883.3,dense,0,0,451,0,0,overture:Google Open Buildings
+tile_-21_5,0.412,108,262.0,moderate,0,0,108,0,0,overture:Google Open Buildings
+tile_-20_5,0.412,117,284.0,moderate,0,0,117,0,0,overture:Google Open Buildings
+tile_-19_5,0.405,142,350.8,dense,0,0,142,0,0,overture:Google Open Buildings
+tile_-18_5,0.41,138,336.4,moderate,0,0,138,0,0,overture:Google Open Buildings
+tile_-17_4,0.095,16,168.1,moderate,0,0,16,0,0,overture:Google Open Buildings
+tile_-17_5,0.309,101,327.2,moderate,0,0,101,0,0,overture:Google Open Buildings
+tile_-16_4,0.37,93,251.6,moderate,0,0,93,0,0,overture:Google Open Buildings
+tile_-16_5,0.086,9,105.2,moderate,0,0,9,0,0,overture:Google Open Buildings
+tile_-15_4,0.401,117,291.4,moderate,0,0,117,3,3,overture:Google Open Buildings
+tile_-14_4,0.419,312,745.3,dense,0,0,312,21,7,overture:Google Open Buildings
+tile_-13_3,0.212,49,231.2,moderate,0,0,49,5,1,overture:Google Open Buildings
+tile_-13_4,0.208,90,433.6,dense,0,0,90,9,4,overture:Google Open Buildings
+tile_-12_-1,0.357,49,137.4,moderate,0,0,49,4,2,overture:Google Open Buildings
+tile_-12_0,0.278,48,172.7,moderate,0,0,48,8,1,overture:Google Open Buildings
+tile_-12_1,0.199,18,90.3,moderate,0,0,18,2,0,overture:OpenStreetMap
+tile_-12_2,0.121,10,82.9,moderate,0,0,10,2,1,overture:Google Open Buildings
+tile_-12_3,0.441,71,161.0,moderate,0,1,71,14,1,overture:Google Open Buildings
+tile_-11_-2,0.423,48,113.5,moderate,0,0,48,9,0,overture:Google Open Buildings
+tile_-11_-1,1.0,101,101.0,moderate,0,0,101,43,0,overture:Google Open Buildings
+tile_-11_0,1.0,136,136.0,moderate,0,0,136,37,1,overture:Google Open Buildings
+tile_-11_1,1.0,141,141.0,moderate,0,0,141,11,0,overture:Google Open Buildings
+tile_-11_2,1.0,86,86.0,moderate,0,0,86,22,1,overture:Google Open Buildings
+tile_-11_3,1.0,196,196.0,moderate,0,0,196,32,10,overture:Google Open Buildings
+tile_-11_4,0.921,349,379.0,dense,0,0,349,34,1,overture:Google Open Buildings
+tile_-11_5,0.686,46,67.1,moderate,0,0,46,2,0,overture:Google Open Buildings
+tile_-11_6,0.413,11,26.6,sparse,0,0,11,0,0,overture:Microsoft ML Buildings
+tile_-10_-2,0.873,133,152.3,moderate,0,0,133,16,0,overture:Google Open Buildings
+tile_-10_-1,1.0,304,304.0,moderate,0,0,304,44,2,overture:Google Open Buildings
+tile_-10_0,1.0,582,582.0,dense,0,0,582,84,0,overture:Google Open Buildings
+tile_-10_1,1.0,1251,1251.0,dense,0,0,1251,211,0,overture:Google Open Buildings
+tile_-10_2,1.0,235,235.0,moderate,0,0,235,24,5,overture:Google Open Buildings
+tile_-10_3,1.0,198,198.0,moderate,0,0,198,15,11,overture:Google Open Buildings
+tile_-10_4,1.0,127,127.0,moderate,0,0,127,15,0,overture:Google Open Buildings
+tile_-10_5,1.0,20,20.0,sparse,0,0,20,2,0,overture:Google Open Buildings
+tile_-10_6,1.0,35,35.0,sparse,0,0,35,1,0,overture:Google Open Buildings
+tile_-10_7,0.774,82,105.9,moderate,0,0,82,3,0,overture:Google Open Buildings
+tile_-10_8,0.128,6,46.9,moderate,0,0,6,0,0,overture:Google Open Buildings
+tile_-9_-3,0.356,176,494.0,dense,0,0,176,33,0,overture:Google Open Buildings
+tile_-9_-2,1.0,244,244.0,moderate,0,0,244,55,0,overture:Google Open Buildings
+tile_-9_-1,1.0,1433,1433.0,dense,0,0,1433,326,1,overture:Google Open Buildings
+tile_-9_0,1.0,1539,1539.0,dense,0,0,1539,229,0,overture:Google Open Buildings
+tile_-9_1,1.0,1869,1869.0,dense,0,0,1869,309,0,overture:Google Open Buildings
+tile_-9_2,1.0,758,758.0,dense,0,0,758,116,1,overture:Google Open Buildings
+tile_-9_3,1.0,222,222.0,moderate,0,0,222,29,3,overture:Google Open Buildings
+tile_-9_4,1.0,132,132.0,moderate,0,0,132,20,0,overture:Google Open Buildings
+tile_-9_5,1.0,9,9.0,sparse,0,0,9,14,4,overture:Google Open Buildings
+tile_-9_6,1.0,105,105.0,moderate,0,0,105,15,8,overture:OpenStreetMap
+tile_-9_7,1.0,509,509.0,dense,0,0,509,17,0,overture:Google Open Buildings
+tile_-9_8,0.941,313,332.6,moderate,0,0,313,20,0,overture:Google Open Buildings
+tile_-9_9,0.348,390,1119.7,dense,0,0,390,26,0,overture:Google Open Buildings
+tile_-8_-3,0.679,228,335.7,moderate,0,0,228,44,0,overture:Google Open Buildings
+tile_-8_-2,1.0,396,396.0,dense,0,0,396,64,1,overture:Google Open Buildings
+tile_-8_-1,1.0,707,707.0,dense,0,0,707,185,1,overture:Google Open Buildings
+tile_-8_0,1.0,798,798.0,dense,0,0,798,92,0,overture:Google Open Buildings
+tile_-8_1,1.0,1337,1337.0,dense,0,0,1337,278,0,overture:Google Open Buildings
+tile_-8_2,1.0,988,988.0,dense,0,0,988,291,1,overture:Google Open Buildings
+tile_-8_3,1.0,976,976.0,dense,0,0,976,200,1,overture:Google Open Buildings
+tile_-8_4,1.0,994,994.0,dense,0,0,994,220,7,overture:Google Open Buildings
+tile_-8_5,1.0,972,972.0,dense,0,0,972,157,1,overture:Google Open Buildings
+tile_-8_6,1.0,900,900.0,dense,0,0,900,53,0,overture:Google Open Buildings
+tile_-8_7,1.0,570,570.0,dense,0,0,570,25,0,overture:Google Open Buildings
+tile_-8_8,1.0,516,516.0,dense,0,0,516,67,0,overture:Google Open Buildings
+tile_-8_9,0.96,408,425.2,dense,0,0,408,7,0,overture:Google Open Buildings
+tile_-7_-3,0.867,96,110.7,moderate,0,0,96,20,0,overture:Google Open Buildings
+tile_-7_-2,1.0,278,278.0,moderate,0,0,278,55,1,overture:Google Open Buildings
+tile_-7_-1,1.0,589,589.0,dense,0,0,589,132,0,overture:Google Open Buildings
+tile_-7_0,1.0,742,742.0,dense,0,0,742,134,0,overture:Google Open Buildings
+tile_-7_1,1.0,1182,1182.0,dense,0,0,1182,240,0,overture:Google Open Buildings
+tile_-7_2,1.0,400,400.0,dense,0,0,400,54,0,overture:Google Open Buildings
+tile_-7_3,1.0,1193,1193.0,dense,0,0,1193,168,1,overture:Google Open Buildings
+tile_-7_4,1.0,1555,1555.0,dense,0,1,1555,258,1,overture:Google Open Buildings
+tile_-7_5,1.0,1276,1276.0,dense,0,1,1276,175,0,overture:Google Open Buildings
+tile_-7_6,1.0,1106,1106.0,dense,0,0,1106,57,0,overture:Google Open Buildings
+tile_-7_7,1.0,274,274.0,moderate,0,0,274,24,2,overture:Google Open Buildings
+tile_-7_8,1.0,284,284.0,moderate,0,0,284,20,0,overture:Google Open Buildings
+tile_-7_9,0.894,210,234.8,moderate,0,0,210,3,0,overture:Google Open Buildings
+tile_-6_-4,0.06,46,771.0,dense,0,0,46,15,1,overture:Google Open Buildings
+tile_-6_-3,0.996,285,286.1,moderate,0,0,285,112,0,overture:Google Open Buildings
+tile_-6_-2,1.0,198,198.0,moderate,0,0,198,71,1,overture:Google Open Buildings
+tile_-6_-1,1.0,1092,1092.0,dense,0,2,1092,248,0,overture:Google Open Buildings
+tile_-6_0,1.0,1226,1226.0,dense,0,0,1226,186,0,overture:Google Open Buildings
+tile_-6_1,1.0,1176,1176.0,dense,0,0,1176,194,0,overture:Google Open Buildings
+tile_-6_2,1.0,557,557.0,dense,0,0,557,53,4,overture:Google Open Buildings
+tile_-6_3,1.0,972,972.0,dense,0,0,972,197,7,overture:Google Open Buildings
+tile_-6_4,1.0,1491,1491.0,dense,0,0,1491,254,0,overture:Google Open Buildings
+tile_-6_5,1.0,1104,1104.0,dense,0,0,1104,103,2,overture:Google Open Buildings
+tile_-6_6,1.0,1102,1102.0,dense,0,0,1102,99,1,overture:Google Open Buildings
+tile_-6_7,1.0,189,189.0,moderate,0,0,189,20,1,overture:Google Open Buildings
+tile_-6_8,1.0,376,376.0,dense,0,0,376,19,0,overture:Google Open Buildings
+tile_-6_9,0.829,248,299.2,moderate,0,0,248,9,0,overture:Google Open Buildings
+tile_-5_-4,0.244,16,65.6,moderate,0,0,16,17,0,overture:Google Open Buildings
+tile_-5_-3,1.0,343,343.0,moderate,0,0,343,78,1,overture:Google Open Buildings
+tile_-5_-2,1.0,720,720.0,dense,0,0,720,190,1,overture:Google Open Buildings
+tile_-5_-1,1.0,1397,1397.0,dense,0,1,1397,270,0,overture:Google Open Buildings
+tile_-5_0,1.0,1187,1187.0,dense,0,0,1187,222,0,overture:Google Open Buildings
+tile_-5_1,1.0,928,928.0,dense,0,1,928,195,0,overture:Google Open Buildings
+tile_-5_2,1.0,1892,1892.0,dense,0,0,1892,570,1,overture:Google Open Buildings
+tile_-5_3,1.0,1871,1871.0,dense,0,0,1871,542,1,overture:Google Open Buildings
+tile_-5_4,1.0,1936,1936.0,dense,0,1,1936,628,0,overture:Google Open Buildings
+tile_-5_5,1.0,980,980.0,dense,0,6,980,132,2,overture:Google Open Buildings
+tile_-5_6,1.0,720,720.0,dense,0,51,720,163,0,overture:Google Open Buildings
+tile_-5_7,1.0,99,99.0,moderate,0,0,99,30,2,overture:Google Open Buildings
+tile_-5_8,1.0,73,73.0,moderate,0,0,73,14,0,overture:Google Open Buildings
+tile_-5_9,0.763,136,178.1,moderate,0,0,136,19,0,overture:Google Open Buildings
+tile_-4_-4,0.432,51,118.0,moderate,0,0,51,7,0,overture:Google Open Buildings
+tile_-4_-3,1.0,204,204.0,moderate,0,0,204,43,0,overture:Google Open Buildings
+tile_-4_-2,1.0,806,806.0,dense,0,1,806,266,0,overture:OpenStreetMap
+tile_-4_-1,1.0,1239,1239.0,dense,0,3,1239,387,0,overture:Google Open Buildings
+tile_-4_0,1.0,934,934.0,dense,0,0,934,259,1,overture:Google Open Buildings
+tile_-4_1,1.0,747,747.0,dense,0,0,747,214,0,overture:Google Open Buildings
+tile_-4_2,1.0,1364,1364.0,dense,0,0,1364,549,0,overture:Google Open Buildings
+tile_-4_3,1.0,1648,1648.0,dense,0,5,1648,668,0,overture:Google Open Buildings
+tile_-4_4,1.0,2737,2737.0,dense,0,0,2737,875,1,overture:Google Open Buildings
+tile_-4_5,1.0,1317,1317.0,dense,0,386,1317,393,1,overture:Google Open Buildings
+tile_-4_6,1.0,1233,1233.0,dense,0,90,1233,337,1,overture:OpenStreetMap
+tile_-4_7,1.0,352,352.0,dense,0,0,352,58,0,overture:Google Open Buildings
+tile_-4_8,1.0,250,250.0,moderate,0,0,250,47,0,overture:Google Open Buildings
+tile_-4_9,0.698,60,85.9,moderate,0,0,60,10,0,overture:Google Open Buildings
+tile_-3_-4,0.621,112,180.4,moderate,0,0,112,18,0,overture:Google Open Buildings
+tile_-3_-3,1.0,204,204.0,moderate,0,0,204,19,1,overture:Google Open Buildings
+tile_-3_-2,1.0,359,359.0,dense,0,0,359,88,0,overture:Google Open Buildings
+tile_-3_-1,1.0,1078,1078.0,dense,0,0,1078,389,1,overture:Google Open Buildings
+tile_-3_0,1.0,1583,1583.0,dense,0,3,1583,380,0,overture:Google Open Buildings
+tile_-3_1,1.0,1052,1052.0,dense,0,1,1052,325,0,overture:Google Open Buildings
+tile_-3_2,1.0,816,816.0,dense,0,0,816,208,4,overture:Google Open Buildings
+tile_-3_3,1.0,2477,2477.0,dense,0,4,2477,571,0,overture:Google Open Buildings
+tile_-3_4,1.0,1856,1856.0,dense,0,748,1856,402,0,overture:OpenStreetMap+osm_tags
+tile_-3_5,1.0,921,921.0,dense,4,567,917,278,0,overture:OpenStreetMap+osm_tags
+tile_-3_6,1.0,1112,1112.0,dense,0,444,1112,293,0,overture:OpenStreetMap+osm_tags
+tile_-3_7,1.0,555,555.0,dense,0,0,555,91,0,overture:Google Open Buildings
+tile_-3_8,1.0,193,193.0,moderate,0,0,193,10,0,overture:Google Open Buildings
+tile_-3_9,0.633,18,28.4,sparse,0,0,18,0,0,overture:Google Open Buildings
+tile_-2_-4,0.809,744,919.6,dense,0,0,744,153,1,overture:Google Open Buildings
+tile_-2_-3,1.0,401,401.0,dense,0,0,401,87,1,overture:Google Open Buildings
+tile_-2_-2,1.0,577,577.0,dense,0,0,577,78,1,overture:OpenStreetMap
+tile_-2_-1,1.0,478,478.0,dense,0,0,478,89,4,overture:Google Open Buildings
+tile_-2_0,1.0,1095,1095.0,dense,0,2,1095,401,0,overture:OpenStreetMap
+tile_-2_1,1.0,1059,1059.0,dense,0,0,1059,281,1,overture:Google Open Buildings
+tile_-2_2,1.0,992,992.0,dense,0,41,992,272,1,overture:Google Open Buildings
+tile_-2_3,1.0,1455,1455.0,dense,0,37,1455,339,0,overture:Google Open Buildings
+tile_-2_4,1.0,1442,1442.0,dense,0,881,1442,414,0,overture:OpenStreetMap+osm_tags
+tile_-2_5,1.0,746,746.0,dense,1,445,745,265,0,overture:OpenStreetMap+osm_tags
+tile_-2_6,1.0,311,311.0,moderate,0,70,311,70,0,overture:Google Open Buildings
+tile_-2_7,1.0,858,858.0,dense,0,0,858,77,0,overture:Google Open Buildings
+tile_-2_8,1.0,167,167.0,moderate,0,0,167,13,0,overture:Google Open Buildings
+tile_-2_9,0.567,135,237.9,moderate,0,0,135,15,0,overture:Google Open Buildings
+tile_-1_-4,0.975,1144,1173.2,dense,0,0,1144,226,5,overture:Google Open Buildings
+tile_-1_-3,1.0,936,936.0,dense,0,0,936,233,7,overture:Google Open Buildings
+tile_-1_-2,1.0,1836,1836.0,dense,0,1,1836,265,5,overture:Google Open Buildings
+tile_-1_-1,1.0,2063,2063.0,dense,0,2,2063,368,6,overture:OpenStreetMap
+tile_-1_0,1.0,3034,3034.0,dense,0,3,3034,403,1,overture:Google Open Buildings
+tile_-1_1,1.0,2012,2012.0,dense,0,1,2012,439,0,overture:Google Open Buildings
+tile_-1_2,1.0,1566,1566.0,dense,0,253,1566,411,1,overture:OpenStreetMap+osm_tags
+tile_-1_3,1.0,1376,1376.0,dense,3,259,1373,357,1,overture:Google Open Buildings
+tile_-1_4,1.0,1102,1102.0,dense,26,370,1076,255,0,overture:OpenStreetMap+osm_tags
+tile_-1_5,1.0,76,76.0,moderate,0,44,76,53,0,overture:OpenStreetMap+osm_tags
+tile_-1_6,1.0,122,122.0,moderate,0,1,122,23,0,overture:Google Open Buildings
+tile_-1_7,1.0,305,305.0,moderate,0,0,305,20,0,overture:Google Open Buildings
+tile_-1_8,1.0,399,399.0,dense,0,0,399,29,1,overture:Google Open Buildings
+tile_-1_9,0.505,156,308.8,moderate,0,0,156,6,1,overture:Google Open Buildings
+tile_0_-5,0.186,280,1508.1,dense,0,0,280,66,0,overture:OpenStreetMap
+tile_0_-4,1.0,966,966.0,dense,0,3,966,243,0,overture:Google Open Buildings
+tile_0_-3,1.0,446,446.0,dense,0,0,446,182,0,overture:Google Open Buildings
+tile_0_-2,1.0,1787,1787.0,dense,0,0,1787,156,3,overture:Google Open Buildings
+tile_0_-1,1.0,1658,1658.0,dense,0,9,1658,292,0,overture:Google Open Buildings
+tile_0_0,1.0,2327,2327.0,dense,0,3,2327,220,2,overture:Google Open Buildings
+tile_0_1,1.0,2339,2339.0,dense,0,2,2339,496,0,overture:Google Open Buildings
+tile_0_2,1.0,1568,1568.0,dense,0,121,1568,367,1,overture:Google Open Buildings
+tile_0_3,1.0,1304,1304.0,dense,0,74,1304,326,0,overture:Google Open Buildings
+tile_0_4,1.0,1190,1190.0,dense,0,309,1190,165,0,overture:OpenStreetMap+osm_tags
+tile_0_5,1.0,93,93.0,moderate,0,14,93,21,0,overture:Google Open Buildings
+tile_0_6,1.0,106,106.0,moderate,0,0,106,23,0,overture:Google Open Buildings
+tile_0_7,1.0,349,349.0,moderate,0,0,349,35,0,overture:Google Open Buildings
+tile_0_8,1.0,87,87.0,moderate,0,0,87,6,0,overture:Google Open Buildings
+tile_0_9,0.529,51,96.4,moderate,0,0,51,3,0,overture:Google Open Buildings
+tile_1_-5,0.271,328,1212.2,dense,0,0,328,94,0,overture:OpenStreetMap
+tile_1_-4,1.0,1192,1192.0,dense,0,1,1192,299,0,overture:OpenStreetMap
+tile_1_-3,1.0,643,643.0,dense,0,6,643,178,4,overture:Google Open Buildings
+tile_1_-2,1.0,1083,1083.0,dense,0,0,1083,268,4,overture:Google Open Buildings
+tile_1_-1,1.0,1224,1224.0,dense,0,2,1224,263,1,overture:Google Open Buildings
+tile_1_0,1.0,570,570.0,dense,0,0,570,117,1,overture:Google Open Buildings
+tile_1_1,1.0,1267,1267.0,dense,0,132,1267,340,1,overture:Google Open Buildings
+tile_1_2,1.0,1228,1228.0,dense,0,229,1228,247,1,overture:Google Open Buildings
+tile_1_3,1.0,1054,1054.0,dense,0,201,1054,281,1,overture:Google Open Buildings
+tile_1_4,1.0,473,473.0,dense,0,8,473,81,0,overture:Google Open Buildings
+tile_1_5,1.0,315,315.0,moderate,0,27,315,87,0,overture:Google Open Buildings
+tile_1_6,1.0,428,428.0,dense,0,127,428,64,0,overture:Google Open Buildings
+tile_1_7,1.0,739,739.0,dense,0,3,739,41,0,overture:Google Open Buildings
+tile_1_8,1.0,435,435.0,dense,0,0,435,36,0,overture:Google Open Buildings
+tile_1_9,0.591,37,62.6,moderate,0,0,37,2,0,overture:Google Open Buildings
+tile_2_-5,0.12,18,149.7,moderate,0,0,18,3,0,overture:Google Open Buildings
+tile_2_-4,1.0,136,136.0,moderate,0,3,136,92,13,overture:Google Open Buildings
+tile_2_-3,1.0,407,407.0,dense,0,19,407,131,1,overture:OpenStreetMap
+tile_2_-2,1.0,1021,1021.0,dense,0,4,1021,333,1,overture:OpenStreetMap
+tile_2_-1,1.0,808,808.0,dense,0,11,808,147,4,overture:Google Open Buildings
+tile_2_0,1.0,420,420.0,dense,0,0,420,49,0,overture:Google Open Buildings
+tile_2_1,1.0,267,267.0,moderate,0,13,267,54,1,overture:Google Open Buildings
+tile_2_2,1.0,1227,1227.0,dense,0,810,1227,254,5,overture:OpenStreetMap+osm_tags
+tile_2_3,1.0,1196,1196.0,dense,0,383,1196,253,0,overture:OpenStreetMap+osm_tags
+tile_2_4,1.0,488,488.0,dense,0,107,488,129,0,overture:OpenStreetMap+osm_tags
+tile_2_5,1.0,560,560.0,dense,0,204,560,137,0,overture:OpenStreetMap+osm_tags
+tile_2_6,1.0,440,440.0,dense,0,118,440,105,0,overture:Google Open Buildings
+tile_2_7,1.0,324,324.0,moderate,0,0,324,37,0,overture:Google Open Buildings
+tile_2_8,1.0,304,304.0,moderate,0,0,304,44,1,overture:Google Open Buildings
+tile_2_9,0.654,195,298.4,moderate,0,0,195,42,1,overture:Google Open Buildings
+tile_3_-4,0.956,128,134.0,moderate,0,0,128,45,14,overture:Google Open Buildings
+tile_3_-3,1.0,633,633.0,dense,1,73,632,247,0,overture:OpenStreetMap
+tile_3_-2,1.0,1255,1255.0,dense,0,101,1255,451,0,overture:OpenStreetMap
+tile_3_-1,1.0,1275,1275.0,dense,0,90,1275,379,3,overture:OpenStreetMap
+tile_3_0,1.0,788,788.0,dense,0,2,788,150,0,overture:Google Open Buildings
+tile_3_1,1.0,356,356.0,dense,0,0,356,73,0,overture:Google Open Buildings
+tile_3_2,1.0,327,327.0,moderate,0,2,327,65,0,overture:Google Open Buildings
+tile_3_3,1.0,1542,1542.0,dense,0,0,1542,389,0,overture:Google Open Buildings
+tile_3_4,1.0,1098,1098.0,dense,0,37,1098,473,0,overture:Google Open Buildings
+tile_3_5,1.0,1283,1283.0,dense,0,577,1283,477,0,overture:OpenStreetMap+osm_tags
+tile_3_6,1.0,1584,1584.0,dense,0,463,1584,413,0,overture:OpenStreetMap+osm_tags
+tile_3_7,1.0,987,987.0,dense,0,0,987,114,0,overture:Google Open Buildings
+tile_3_8,1.0,420,420.0,dense,0,0,420,40,0,overture:Google Open Buildings
+tile_3_9,0.716,942,1316.1,dense,0,0,942,191,0,overture:OpenStreetMap
+tile_4_-4,0.801,251,313.3,moderate,0,0,251,79,7,overture:Google Open Buildings
+tile_4_-3,1.0,1083,1083.0,dense,0,254,1083,282,0,overture:OpenStreetMap
+tile_4_-2,1.0,906,906.0,dense,1,209,905,243,0,overture:OpenStreetMap
+tile_4_-1,1.0,367,367.0,dense,0,48,367,97,0,overture:Google Open Buildings
+tile_4_0,1.0,556,556.0,dense,0,0,556,87,0,overture:Google Open Buildings
+tile_4_1,1.0,265,265.0,moderate,0,1,265,68,0,overture:Google Open Buildings
+tile_4_2,1.0,328,328.0,moderate,0,1,328,96,0,overture:Google Open Buildings
+tile_4_3,1.0,1583,1583.0,dense,0,1,1583,669,0,overture:Google Open Buildings
+tile_4_4,1.0,1406,1406.0,dense,0,3,1406,529,0,overture:Google Open Buildings
+tile_4_5,1.0,903,903.0,dense,0,6,903,416,0,overture:OpenStreetMap
+tile_4_6,1.0,1461,1461.0,dense,0,0,1461,432,0,overture:Google Open Buildings
+tile_4_7,1.0,2019,2019.0,dense,0,0,2019,252,1,overture:Google Open Buildings
+tile_4_8,1.0,715,715.0,dense,0,0,715,163,0,overture:OpenStreetMap
+tile_4_9,0.778,575,739.1,dense,0,0,575,94,0,overture:Google Open Buildings
+tile_5_-4,0.55,121,219.8,moderate,0,11,121,31,0,overture:Google Open Buildings
+tile_5_-3,1.0,579,579.0,dense,0,25,579,163,0,overture:OpenStreetMap
+tile_5_-2,1.0,1691,1691.0,dense,0,125,1691,399,0,overture:OpenStreetMap
+tile_5_-1,1.0,528,528.0,dense,0,22,528,112,1,overture:Google Open Buildings
+tile_5_0,1.0,476,476.0,dense,0,0,476,40,0,overture:Google Open Buildings
+tile_5_1,1.0,1456,1456.0,dense,0,2,1456,163,0,overture:Google Open Buildings
+tile_5_2,1.0,1722,1722.0,dense,0,3,1722,326,2,overture:Google Open Buildings
+tile_5_3,1.0,1894,1894.0,dense,0,0,1894,469,0,overture:Google Open Buildings
+tile_5_4,1.0,1188,1188.0,dense,0,1,1188,156,0,overture:Google Open Buildings
+tile_5_5,1.0,843,843.0,dense,0,3,843,95,0,overture:Google Open Buildings
+tile_5_6,1.0,1038,1038.0,dense,0,1,1038,228,0,overture:Google Open Buildings
+tile_5_7,1.0,731,731.0,dense,0,0,731,102,0,overture:Google Open Buildings
+tile_5_8,1.0,370,370.0,dense,0,0,370,40,0,overture:Google Open Buildings
+tile_5_9,0.824,405,491.4,dense,0,0,405,38,0,overture:Google Open Buildings
+tile_6_-3,0.791,317,400.8,dense,0,13,317,58,0,overture:Google Open Buildings
+tile_6_-2,1.0,378,378.0,dense,0,29,378,63,0,overture:Google Open Buildings
+tile_6_-1,1.0,303,303.0,moderate,0,0,303,57,0,overture:Google Open Buildings
+tile_6_0,1.0,387,387.0,dense,0,0,387,34,0,overture:Google Open Buildings
+tile_6_1,1.0,236,236.0,moderate,0,0,236,35,0,overture:Google Open Buildings
+tile_6_2,1.0,438,438.0,dense,0,0,438,56,0,overture:Google Open Buildings
+tile_6_3,1.0,1308,1308.0,dense,0,0,1308,255,0,overture:Google Open Buildings
+tile_6_4,1.0,521,521.0,dense,0,0,521,89,0,overture:Google Open Buildings
+tile_6_5,1.0,576,576.0,dense,0,0,576,79,0,overture:Google Open Buildings
+tile_6_6,1.0,651,651.0,dense,0,0,651,70,0,overture:Google Open Buildings
+tile_6_7,1.0,632,632.0,dense,0,0,632,99,0,overture:Google Open Buildings
+tile_6_8,1.0,534,534.0,dense,0,0,534,46,1,overture:Google Open Buildings
+tile_6_9,0.385,26,67.6,moderate,0,0,26,6,0,overture:Google Open Buildings
+tile_7_-3,0.112,20,179.3,moderate,0,0,20,1,0,overture:Google Open Buildings
+tile_7_-2,0.911,147,161.3,moderate,0,0,147,12,0,overture:Google Open Buildings
+tile_7_-1,1.0,102,102.0,moderate,0,0,102,14,0,overture:Google Open Buildings
+tile_7_0,1.0,383,383.0,dense,0,0,383,49,0,overture:Google Open Buildings
+tile_7_1,1.0,156,156.0,moderate,0,0,156,19,0,overture:Google Open Buildings
+tile_7_2,1.0,34,34.0,sparse,0,0,34,16,1,overture:Google Open Buildings
+tile_7_3,1.0,357,357.0,dense,0,0,357,73,0,overture:Google Open Buildings
+tile_7_4,1.0,30,30.0,sparse,0,1,30,4,0,overture:Google Open Buildings
+tile_7_5,1.0,248,248.0,moderate,0,1,248,42,0,overture:Google Open Buildings
+tile_7_6,1.0,470,470.0,dense,0,4,470,77,0,overture:Google Open Buildings
+tile_7_7,1.0,217,217.0,moderate,0,0,217,35,0,overture:Google Open Buildings
+tile_7_8,0.715,269,376.3,dense,0,0,269,39,1,overture:Google Open Buildings
+tile_8_-2,0.244,85,349.0,moderate,0,0,85,3,2,overture:Google Open Buildings
+tile_8_-1,0.981,180,183.5,moderate,0,0,180,9,0,overture:Google Open Buildings
+tile_8_0,1.0,569,569.0,dense,0,0,569,31,0,overture:Google Open Buildings
+tile_8_1,1.0,145,145.0,moderate,0,0,145,4,0,overture:Google Open Buildings
+tile_8_2,1.0,256,256.0,moderate,0,0,256,33,0,overture:Google Open Buildings
+tile_8_3,1.0,749,749.0,dense,0,0,749,75,0,overture:Google Open Buildings
+tile_8_4,1.0,407,407.0,dense,0,0,407,58,0,overture:Google Open Buildings
+tile_8_5,1.0,255,255.0,moderate,0,0,255,29,0,overture:Google Open Buildings
+tile_8_6,1.0,203,203.0,moderate,0,0,203,17,0,overture:Google Open Buildings
+tile_8_7,0.939,39,41.5,moderate,0,0,39,14,0,overture:Google Open Buildings
+tile_8_8,0.11,12,109.5,moderate,0,0,12,4,0,overture:Google Open Buildings
+tile_9_-1,0.424,40,94.4,moderate,0,0,40,0,0,overture:Google Open Buildings
+tile_9_0,0.996,349,350.3,dense,0,0,349,8,0,overture:Google Open Buildings
+tile_9_1,1.0,132,132.0,moderate,0,0,132,0,1,overture:Google Open Buildings
+tile_9_2,1.0,252,252.0,moderate,0,0,252,48,0,overture:Google Open Buildings
+tile_9_3,1.0,715,715.0,dense,0,0,715,31,0,overture:Google Open Buildings
+tile_9_4,1.0,202,202.0,moderate,0,0,202,1,0,overture:Google Open Buildings
+tile_9_5,1.0,105,105.0,moderate,0,0,105,2,0,overture:Google Open Buildings
+tile_9_6,0.985,177,179.7,moderate,0,0,177,14,0,overture:Google Open Buildings
+tile_9_7,0.373,33,88.4,moderate,0,0,33,2,0,overture:Google Open Buildings
+tile_10_0,0.084,34,404.2,dense,0,0,34,1,0,overture:Google Open Buildings
+tile_10_1,0.326,21,64.5,moderate,0,0,21,2,0,overture:Google Open Buildings
+tile_10_2,0.571,196,343.5,moderate,0,0,196,12,0,overture:Google Open Buildings
+tile_10_3,0.684,135,197.3,moderate,0,0,135,16,0,overture:Google Open Buildings
+tile_10_4,0.476,85,178.6,moderate,0,0,85,7,0,overture:Google Open Buildings
+tile_10_5,0.253,20,79.1,moderate,0,0,20,1,0,overture:Google Open Buildings

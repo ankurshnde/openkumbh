@@ -1,0 +1,19 @@
+{
+  "source": "OpenStreetMap real road graph (Dijkstra shortest path) + UTM Zone 43N metric buffer",
+  "retrieval_date": "2026-12-28T10:58:46.672229+00:00",
+  "coordinate_reference_system": "EPSG:4326 (stored) / EPSG:32643 (200m buffer & length calculation)",
+  "route_length_km": 39.81,
+  "buffer_left_m": 200.0,
+  "buffer_right_m": 200.0,
+  "corridor_area_km2": 15.69,
+  "origin": {
+    "name": "Nashik Road Railway Station",
+    "lon": 73.84208,
+    "lat": 19.94806
+  },
+  "destination": {
+    "name": "Trimbakeshwar Jyotirlinga Temple",
+    "lon": 73.53075,
+    "lat": 19.93221
+  }
+}

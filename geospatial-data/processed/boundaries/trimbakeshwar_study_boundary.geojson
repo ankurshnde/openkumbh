@@ -1,0 +1,40 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Trimbakeshwar & Brahmagiri Pilgrimage Region (Zone C)",
+        "source": "OSM Trimbakeshwar Subdistrict (rel 10345697) clipped to Trimbakeshwar-Brahmagiri basin (73.495-73.565E, 19.900-19.960N)",
+        "area_km2": 48.67
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              73.495,
+              19.9
+            ],
+            [
+              73.495,
+              19.96
+            ],
+            [
+              73.565,
+              19.96
+            ],
+            [
+              73.565,
+              19.9
+            ],
+            [
+              73.495,
+              19.9
+            ]
+          ]
+        ]
+      }
+    }
+  ]
+}

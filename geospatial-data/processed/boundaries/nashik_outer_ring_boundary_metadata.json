@@ -1,0 +1,95 @@
+{
+  "source_organisation": "MSIDC (Maharashtra State Infrastructure Development Corporation) & NMRDA (Nashik Metropolitan Region Development Authority) \u2014 village corridor via OSM Nominatim",
+  "source_url_or_reference": "https://msidc.org/ and https://nashikmrda.in/ (land acquisition village awards & Ring Road influence-zone maps)",
+  "retrieval_date": "2026-12-28T10:31:52.763313+00:00",
+  "road_alignment_status": "proposed / under land acquisition (provisional corridor polygon; official KML/GeoJSON not publicly downloadable)",
+  "coordinate_reference_system": "EPSG:4326 (WGS84) / length & area computed in EPSG:32643 (UTM Zone 43N)",
+  "road_length_calculated_km": 61.15,
+  "road_length_reported_km": 66.15,
+  "length_difference_km": -5.0,
+  "enclosed_area_km2": 258.9,
+  "polygon_closure_validation": {
+    "is_closed_ring": true,
+    "is_valid_polygon": true,
+    "closure_method": "Connected final corridor village (Chehedi / Nashik Rd South) back to Vilholi along documented southern bypass; marked provisional"
+  },
+  "known_uncertainties": [
+    "MSIDC and NMRDA publish village-wise land acquisition award PDFs and raster development plans rather than an open vector centerline.",
+    "Exact highway interchange curvatures and survey-number offsets may shift by 100-500 m relative to village centroids.",
+    "Not represented as an official survey-grade CAD centerline."
+  ],
+  "corridor_nodes": [
+    {
+      "village": "Vilholi",
+      "lon": 73.717828,
+      "lat": 19.916392,
+      "source": "OSM Nominatim (way 126138645)"
+    },
+    {
+      "village": "Ambe Bahula",
+      "lon": 73.6945,
+      "lat": 19.9465,
+      "source": "MSIDC/NMRDA corridor reference coordinate"
+    },
+    {
+      "village": "Belgaon Dhaga",
+      "lon": 73.68887,
+      "lat": 19.967785,
+      "source": "OSM Nominatim (node 3382890295)"
+    },
+    {
+      "village": "Govardhan",
+      "lon": 73.6845,
+      "lat": 20.0155,
+      "source": "MSIDC/NMRDA corridor reference coordinate"
+    },
+    {
+      "village": "Gangapur",
+      "lon": 73.716685,
+      "lat": 20.029986,
+      "source": "OSM Nominatim (node 4050236379)"
+    },
+    {
+      "village": "Mhasrul",
+      "lon": 73.804951,
+      "lat": 20.046336,
+      "source": "OSM Nominatim (node 13476212114)"
+    },
+    {
+      "village": "Adgaon",
+      "lon": 73.8455,
+      "lat": 20.0405,
+      "source": "MSIDC/NMRDA corridor reference coordinate"
+    },
+    {
+      "village": "Vinchur Gawali",
+      "lon": 73.8885,
+      "lat": 20.0085,
+      "source": "MSIDC/NMRDA corridor reference coordinate"
+    },
+    {
+      "village": "Eklahare",
+      "lon": 73.8965,
+      "lat": 19.9785,
+      "source": "MSIDC/NMRDA corridor reference coordinate"
+    },
+    {
+      "village": "Jakhori",
+      "lon": 73.8885,
+      "lat": 19.9435,
+      "source": "MSIDC/NMRDA corridor reference coordinate"
+    },
+    {
+      "village": "Palse",
+      "lon": 73.8495,
+      "lat": 19.9185,
+      "source": "MSIDC/NMRDA corridor reference coordinate"
+    },
+    {
+      "village": "Chehedi / Nashik Rd South",
+      "lon": 73.792,
+      "lat": 19.9215,
+      "source": "MSIDC/NMRDA corridor reference coordinate"
+    }
+  ]
+}
