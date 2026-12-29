@@ -24,6 +24,7 @@ export const ORIGIN_WGS84 = { lon: 73.7935, lat: 20.0072 };
 export const DEFAULT_WORLD_SCALE = {
   district_panchavati: 1.0,
   nashik_trimbakeshwar_overview: 0.2,
+  nashik_city: 1.0,
 } as const;
 
 /**

@@ -1,0 +1,146 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Nashik Outer Ring Road (66.15 km Parikrama Marg) \u2014 Provisional Corridor Alignment",
+        "status": "provisional_corridor_from_msidc_nmrda_villages",
+        "reported_length_km": 66.15,
+        "calculated_open_length_km": 53.36,
+        "calculated_closed_loop_km": 61.15,
+        "nodes": [
+          {
+            "village": "Vilholi",
+            "lon": 73.717828,
+            "lat": 19.916392,
+            "source": "OSM Nominatim (way 126138645)"
+          },
+          {
+            "village": "Ambe Bahula",
+            "lon": 73.6945,
+            "lat": 19.9465,
+            "source": "MSIDC/NMRDA corridor reference coordinate"
+          },
+          {
+            "village": "Belgaon Dhaga",
+            "lon": 73.68887,
+            "lat": 19.967785,
+            "source": "OSM Nominatim (node 3382890295)"
+          },
+          {
+            "village": "Govardhan",
+            "lon": 73.6845,
+            "lat": 20.0155,
+            "source": "MSIDC/NMRDA corridor reference coordinate"
+          },
+          {
+            "village": "Gangapur",
+            "lon": 73.716685,
+            "lat": 20.029986,
+            "source": "OSM Nominatim (node 4050236379)"
+          },
+          {
+            "village": "Mhasrul",
+            "lon": 73.804951,
+            "lat": 20.046336,
+            "source": "OSM Nominatim (node 13476212114)"
+          },
+          {
+            "village": "Adgaon",
+            "lon": 73.8455,
+            "lat": 20.0405,
+            "source": "MSIDC/NMRDA corridor reference coordinate"
+          },
+          {
+            "village": "Vinchur Gawali",
+            "lon": 73.8885,
+            "lat": 20.0085,
+            "source": "MSIDC/NMRDA corridor reference coordinate"
+          },
+          {
+            "village": "Eklahare",
+            "lon": 73.8965,
+            "lat": 19.9785,
+            "source": "MSIDC/NMRDA corridor reference coordinate"
+          },
+          {
+            "village": "Jakhori",
+            "lon": 73.8885,
+            "lat": 19.9435,
+            "source": "MSIDC/NMRDA corridor reference coordinate"
+          },
+          {
+            "village": "Palse",
+            "lon": 73.8495,
+            "lat": 19.9185,
+            "source": "MSIDC/NMRDA corridor reference coordinate"
+          },
+          {
+            "village": "Chehedi / Nashik Rd South",
+            "lon": 73.792,
+            "lat": 19.9215,
+            "source": "MSIDC/NMRDA corridor reference coordinate"
+          }
+        ]
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            73.717828,
+            19.916392
+          ],
+          [
+            73.6945,
+            19.9465
+          ],
+          [
+            73.68887,
+            19.967785
+          ],
+          [
+            73.6845,
+            20.0155
+          ],
+          [
+            73.716685,
+            20.029986
+          ],
+          [
+            73.804951,
+            20.046336
+          ],
+          [
+            73.8455,
+            20.0405
+          ],
+          [
+            73.8885,
+            20.0085
+          ],
+          [
+            73.8965,
+            19.9785
+          ],
+          [
+            73.8885,
+            19.9435
+          ],
+          [
+            73.8495,
+            19.9185
+          ],
+          [
+            73.792,
+            19.9215
+          ],
+          [
+            73.717828,
+            19.916392
+          ]
+        ]
+      }
+    }
+  ]
+}

@@ -7,12 +7,14 @@ import {
 } from '../world/projection';
 import type {
   AlignmentReport,
+  BuildingInspectionInfo,
   LayerVisibility,
+  PilgrimageLocation,
   ViewMode,
   WorldDatasetId,
 } from '../world/foundationTypes';
 import { GeoWorld, type WorldLabel } from '../world/geoWorld';
-import { CitilincBusSystem, type BusTelemetry } from '../world/citilincBus';
+import { CitilincBusSystem, type BusCameraMode, type BusTelemetry, type BusVehicleState } from '../world/citilincBus';
 
 export interface ExplorerTelemetry {
   fps: number;
@@ -41,6 +43,19 @@ export interface JumpTarget {
   localZ: number;
   zoomDist: number;
 }
+
+export const CITY_JUMP_TARGETS: JumpTarget[] = [
+  { id: 'city_space', label: 'Space View (Nashik ↔ Trimbakeshwar)', localX: -11000, localZ: 3500, zoomDist: 26000 },
+  { id: 'city_nashik_road', label: 'Nashik Road Station (Corridor Start)', localX: 5037, localZ: 6581, zoomDist: 900 },
+  { id: 'city_trimbak_temple', label: 'Trimbakeshwar Jyotirlinga Temple', localX: -27564, localZ: 8082, zoomDist: 380 },
+  { id: 'city_kushavarta', label: 'Kushavarta Tirth (Trimbakeshwar)', localX: -27742, localZ: 8005, zoomDist: 350 },
+  { id: 'city_brahmagiri', label: 'Brahmagiri Hills & Gangadwar', localX: -29052, localZ: 8524, zoomDist: 2400 },
+  { id: 'city_ramkund', label: 'Ramkund / Godavari Ghats', localX: -85, localZ: 8, zoomDist: 550 },
+  { id: 'city_panchavati', label: 'Panchavati / Kalaram Mandir', localX: 180, localZ: 28, zoomDist: 550 },
+  { id: 'city_tapovan', label: 'Tapovan Sadhugram', localX: 2186, localZ: -103, zoomDist: 900 },
+  { id: 'city_dwarka', label: 'Dwarka Circle Interchange', localX: 374, localZ: 1495, zoomDist: 850 },
+  { id: 'city_shalimar', label: 'Shalimar / Old Nashik', localX: -704, localZ: 733, zoomDist: 850 },
+];
 
 export const DISTRICT_JUMP_TARGETS: JumpTarget[] = [
   { id: 'ramkund', label: 'Ramkund (Origin)', localX: -85, localZ: 8, zoomDist: 280 },
@@ -80,7 +95,7 @@ export class MapExplorer {
   world: GeoWorld | null = null;
   readonly bus = new CitilincBusSystem();
   alignmentReport: AlignmentReport | null = null;
-  datasetId: WorldDatasetId = 'district_panchavati';
+  datasetId: WorldDatasetId = 'nashik_city';
   worldScale = 1.0;
   viewMode: ViewMode = 'topdown';
   layers: LayerVisibility = {
@@ -89,11 +104,14 @@ export class MapExplorer {
     bridgesTunnels: true,
     buildings: true,
     water: true,
+    greenSpaces: true,
     railways: true,
     landmarks: true,
     grid: true,
     proposed2027: false,
     citilinc: true,
+    coverage: false,
+    pilgrimageCorridor: true,
   };
 
   // Top-down / orbit camera state
@@ -130,7 +148,13 @@ export class MapExplorer {
   private lastCursorReadout: ExplorerTelemetry['cursor'] = null;
 
   // Projected 3D->2D HTML labels
-  private labelEls: Array<{ meta: WorldLabel; el: HTMLElement }> = [];
+  private labelEls: Array<{ meta: WorldLabel; el: HTMLElement; pil?: PilgrimageLocation }> = [];
+  activeLabelCategories = new Set<string>([
+    'temple', 'ghat', 'akhada', 'sadhugram', 'transport', 'river', 'hill', 'hospital', 'police', 'parking', 'facility',
+  ]);
+  corridorFlyActive = false;
+  private corridorFlyProgress = 0;
+  busCameraMode: BusCameraMode = 'seat';
 
   private rafId = 0;
   private lastTime = 0;
@@ -141,6 +165,11 @@ export class MapExplorer {
 
   onTelemetry?: (t: ExplorerTelemetry) => void;
   onWorldLoaded?: (datasetId: WorldDatasetId, worldScale: number, world: GeoWorld) => void;
+  onBuildingSelected?: (info: BuildingInspectionInfo | null) => void;
+  onLocationSelected?: (loc: PilgrimageLocation) => void;
+  onBusSelected?: (bus: BusVehicleState) => void;
+  private downPtrX = 0;
+  private downPtrY = 0;
 
   constructor(canvas: HTMLCanvasElement, labelLayer: HTMLElement) {
     this.canvas = canvas;
@@ -220,7 +249,7 @@ export class MapExplorer {
 
     await this.bus.load();
     this.scene.add(this.bus.group);
-    await this.loadDataset('district_panchavati', DEFAULT_WORLD_SCALE.district_panchavati);
+    await this.loadDataset('nashik_city', DEFAULT_WORLD_SCALE.nashik_city);
 
     (window as unknown as Record<string, unknown>).__openKumbhMap = {
       getState: () => ({
@@ -267,6 +296,22 @@ export class MapExplorer {
       this.walkerZ = 0;
       this.walkCamDist = 110 * Math.max(0.4, newScale / 0.2);
       this.walkerGroup.scale.setScalar(Math.max(4, 18 * newScale / 0.2));
+      this.bus.attachToWorld(this.world);
+      this.bus.group.visible = this.layers.citilinc;
+      this.buildPhysics(false);
+    } else if (datasetId === 'nashik_city') {
+      this.scene.fog = new THREE.FogExp2(0xdce6ed, 0.000018 / Math.max(0.3, newScale));
+      this.camera.near = 2;
+      this.camera.far = Math.max(45000, 75000 * newScale);
+      this.camera.updateProjectionMatrix();
+      this.target.set(-11000 * newScale, 0, 3500 * newScale);
+      this.camYaw = 0;
+      this.camPitch = 1.12;
+      this.camDist = 26000 * newScale;
+      this.walkerX = -65 * newScale;
+      this.walkerZ = 15 * newScale;
+      this.walkCamDist = 20 * Math.max(0.5, newScale);
+      this.walkerGroup.scale.setScalar(Math.max(0.6, newScale));
       this.bus.attachToWorld(this.world);
       this.bus.group.visible = this.layers.citilinc;
       this.buildPhysics(false);
@@ -322,8 +367,8 @@ export class MapExplorer {
   }
 
   setViewMode(mode: ViewMode): void {
-    if (mode === 'bus' && this.datasetId !== 'nashik_trimbakeshwar_overview') {
-      void this.loadDataset('nashik_trimbakeshwar_overview', DEFAULT_WORLD_SCALE.nashik_trimbakeshwar_overview).then(() => {
+    if (mode === 'bus' && this.datasetId === 'district_panchavati') {
+      void this.loadDataset('nashik_city', DEFAULT_WORLD_SCALE.nashik_city).then(() => {
         this.viewMode = 'bus';
         this.bus.setActive(true);
         this.bus.group.visible = true;
@@ -333,6 +378,13 @@ export class MapExplorer {
     this.viewMode = mode;
     this.bus.setActive(mode === 'bus');
     this.walkerGroup.visible = mode === 'walk';
+    if (mode === 'bus') {
+      this.camera.near = 0.15;
+      this.camera.updateProjectionMatrix();
+    } else {
+      this.camera.near = this.datasetId === 'district_panchavati' ? 0.4 : 2;
+      this.camera.updateProjectionMatrix();
+    }
     if (mode === 'walk') {
       // Snap walker near current inspection target if inside bounds
       if (this.world) {
@@ -354,7 +406,50 @@ export class MapExplorer {
   setLayers(next: LayerVisibility): void {
     this.layers = { ...next };
     this.world?.applyLayerVisibility(this.layers);
-    this.bus.group.visible = this.datasetId === 'nashik_trimbakeshwar_overview' && this.layers.citilinc;
+    this.bus.group.visible = this.datasetId !== 'district_panchavati' && this.layers.citilinc;
+  }
+
+  boardBus(busId?: string): void {
+    if (busId) this.bus.selectBus(busId);
+    const b = this.bus.getSelectedBus();
+    if (!b) return;
+    this.bus.boardedBusId = b.busId;
+    this.corridorFlyActive = false;
+    this.setViewMode('bus');
+    this.onBusSelected?.(b);
+  }
+
+  exitBus(): void {
+    const b = this.bus.getSelectedBus();
+    this.bus.boardedBusId = null;
+    if (b) {
+      this.target.set(b.x, 0, b.z);
+      this.camDist = 180 * this.worldScale;
+    }
+    this.setViewMode('topdown');
+  }
+
+  setBusCameraMode(mode: BusCameraMode): void {
+    this.busCameraMode = mode;
+    if (this.viewMode !== 'bus') this.boardBus();
+  }
+
+  resetCamera(): void {
+    const s = this.worldScale;
+    if (this.datasetId === 'nashik_trimbakeshwar_overview') {
+      this.target.set(-10500 * s, 0, 4500 * s);
+      this.camDist = 36000 * s;
+      this.camPitch = 1.05;
+    } else if (this.datasetId === 'nashik_city') {
+      this.target.set(-11000 * s, 0, 3500 * s);
+      this.camDist = 26000 * s;
+      this.camPitch = 1.12;
+    } else {
+      this.target.set(-60 * s, 0, 10 * s);
+      this.camDist = 820 * s;
+      this.camPitch = 1.24;
+    }
+    this.camYaw = 0;
   }
 
   jumpTo(t: JumpTarget): void {
@@ -375,9 +470,61 @@ export class MapExplorer {
     this.labelEls = [];
   }
 
+  flyToLocation(loc: PilgrimageLocation): void {
+    this.corridorFlyActive = false;
+    this.viewMode = 'topdown';
+    const s = this.worldScale;
+    this.target.set(loc.localX * s, 0, loc.localZ * s);
+    this.camDist = (loc.id === 'trimbakeshwar_jyotirlinga' ? 280 : loc.minZoomLevel === 1 ? 650 : 480) * s;
+    this.camPitch = 0.92;
+    this.onLocationSelected?.(loc);
+  }
+
+  toggleCorridorFly(): boolean {
+    this.corridorFlyActive = !this.corridorFlyActive;
+    if (this.corridorFlyActive) {
+      this.viewMode = 'topdown';
+      this.corridorFlyProgress = 0;
+      this.camDist = 1400 * this.worldScale;
+      this.camPitch = 0.85;
+    }
+    return this.corridorFlyActive;
+  }
+
+  setLabelCategories(cats: Set<string>): void {
+    this.activeLabelCategories = cats;
+  }
+
   private rebuildLabels(): void {
     this.clearLabels();
     if (!this.world) return;
+    const s = this.worldScale;
+
+    if (this.world.pilgrimageLocations.length > 0) {
+      for (const pil of this.world.pilgrimageLocations) {
+        const el = document.createElement('div');
+        el.className = `map-label clickable cat-${pil.category}${pil.status === 'proposed' ? ' proposed' : ''}`;
+        el.textContent = pil.name;
+        el.title = `${pil.name} (${pil.category})`;
+        el.style.pointerEvents = 'auto';
+        el.style.cursor = 'pointer';
+        el.addEventListener('click', (ev) => {
+          ev.stopPropagation();
+          this.flyToLocation(pil);
+        });
+        this.labelLayer.appendChild(el);
+        const wx = pil.localX * s;
+        const wz = pil.localZ * s;
+        const wy = this.world.getHeightWorld(wx, wz) + (pil.minZoomLevel === 1 ? 24 : 14) * s;
+        this.labelEls.push({
+          meta: { name: pil.name, category: pil.category, pos: new THREE.Vector3(wx, wy, wz), isProposed: pil.status === 'proposed' },
+          el,
+          pil,
+        });
+      }
+      return;
+    }
+
     for (const meta of this.world.labels) {
       const el = document.createElement('div');
       el.className = meta.isProposed
@@ -410,6 +557,8 @@ export class MapExplorer {
 
     this.canvas.addEventListener('contextmenu', (e) => e.preventDefault());
     this.canvas.addEventListener('pointerdown', (e) => {
+      this.downPtrX = e.clientX;
+      this.downPtrY = e.clientY;
       this.lastPtrX = e.clientX;
       this.lastPtrY = e.clientY;
       if (this.viewMode === 'walk' || e.button === 2 || e.shiftKey) {
@@ -444,7 +593,29 @@ export class MapExplorer {
         this.target.z -= (-dx * sin + dy * cos) * panSpeed;
       }
     });
-    window.addEventListener('pointerup', () => (this.pointerMode = 'none'));
+    window.addEventListener('pointerup', (e) => {
+      const moved = Math.hypot(e.clientX - this.downPtrX, e.clientY - this.downPtrY);
+      const wasPanOrClick = this.pointerMode !== 'none' && moved < 5 && e.button === 0 && e.target === this.canvas;
+      this.pointerMode = 'none';
+      if (wasPanOrClick && this.world) {
+        this.raycaster.setFromCamera(this.cursorNdc, this.camera);
+        const hits = this.raycaster.intersectObjects(
+          [...this.world.buildingsGroup.children, ...this.world.terrainGroup.children],
+          false,
+        );
+        if (hits.length > 0) {
+          const p = hits[0].point;
+          const busHit = this.layers.citilinc ? this.bus.pickBusAt(p.x, p.z) : null;
+          if (busHit) {
+            this.bus.selectBus(busHit.busId);
+            this.onBusSelected?.(busHit);
+            return;
+          }
+          const info = this.world.pickBuildingAt(p.x, p.z);
+          this.onBuildingSelected?.(info);
+        }
+      }
+    });
     this.canvas.addEventListener(
       'wheel',
       (e) => {
@@ -453,7 +624,12 @@ export class MapExplorer {
           this.walkCamDist = Math.max(6, Math.min(350, this.walkCamDist * factor));
         } else {
           const minD = this.datasetId === 'nashik_trimbakeshwar_overview' ? 400 * this.worldScale : 60 * this.worldScale;
-          const maxD = this.datasetId === 'nashik_trimbakeshwar_overview' ? 62000 * this.worldScale : 2600 * this.worldScale;
+          const maxD =
+            this.datasetId === 'nashik_trimbakeshwar_overview'
+              ? 62000 * this.worldScale
+              : this.datasetId === 'nashik_city'
+                ? 48000 * this.worldScale
+                : 2600 * this.worldScale;
           this.camDist = Math.max(minD, Math.min(maxD, this.camDist * factor));
         }
       },
@@ -499,19 +675,37 @@ export class MapExplorer {
     if (this.keys.has('KeyQ')) this.camYaw += dt * 1.4;
     if (this.keys.has('KeyE')) this.camYaw -= dt * 1.4;
 
-    // Advance Citilinc bus along real OSM route in overview mode
-    if (this.datasetId === 'nashik_trimbakeshwar_overview') {
+    // Advance Citilinc buses along real OSM routes
+    if (this.datasetId !== 'district_panchavati') {
       this.bus.step(dt);
     }
 
-    if (this.viewMode === 'bus' && this.datasetId === 'nashik_trimbakeshwar_overview') {
-      const bt = this.bus.getTelemetry();
-      const chaseDist = Math.max(150, 560 * this.worldScale);
-      const backX = -Math.sin(bt.yaw) * chaseDist;
-      const backZ = -Math.cos(bt.yaw) * chaseDist;
-      const desired = new THREE.Vector3(bt.x + backX, bt.y + chaseDist * 0.56, bt.z + backZ);
-      this.camera.position.lerp(desired, Math.min(1, dt * 6));
-      this.camera.lookAt(bt.x, bt.y + 10, bt.z);
+    // Stream city tiles around camera target / walker / boarded bus
+    if (this.datasetId === 'nashik_city') {
+      if (this.corridorFlyActive && this.world.pilgrimageRoutePoints.length >= 2) {
+        const pts = this.world.pilgrimageRoutePoints;
+        this.corridorFlyProgress = Math.min(1, this.corridorFlyProgress + dt * 0.022);
+        const fIdx = this.corridorFlyProgress * (pts.length - 1);
+        const i0 = Math.floor(fIdx);
+        const i1 = Math.min(pts.length - 1, i0 + 1);
+        const t = fIdx - i0;
+        const lx = pts[i0][0] * (1 - t) + pts[i1][0] * t;
+        const lz = pts[i0][1] * (1 - t) + pts[i1][1] * t;
+        this.target.set(lx * this.worldScale, 0, lz * this.worldScale);
+        if (this.corridorFlyProgress >= 1) this.corridorFlyActive = false;
+      }
+      const bTel = this.viewMode === 'bus' ? this.bus.getTelemetry() : null;
+      const fx = bTel ? bTel.x : this.viewMode === 'walk' ? this.walkerX : this.target.x;
+      const fz = bTel ? bTel.z : this.viewMode === 'walk' ? this.walkerZ : this.target.z;
+      void this.world.updateStreaming(fx, fz);
+    }
+
+    if (this.viewMode === 'bus' && this.datasetId !== 'district_panchavati') {
+      const pose = this.bus.getCameraPose(this.busCameraMode);
+      if (pose) {
+        this.camera.position.copy(pose.position);
+        this.camera.lookAt(pose.lookAt);
+      }
     } else if (this.viewMode === 'topdown') {
       if (ix !== 0 || iy !== 0) {
         const sp = this.camDist * 0.72 * dt;
@@ -589,7 +783,7 @@ export class MapExplorer {
         datasetId: this.datasetId,
         worldScale: this.worldScale,
         viewMode: this.viewMode,
-        bus: this.datasetId === 'nashik_trimbakeshwar_overview' ? this.bus.getTelemetry() : null,
+        bus: this.datasetId !== 'district_panchavati' ? this.bus.getTelemetry() : null,
         cursor: this.lastCursorReadout,
         playerAslM: this.world.getElevationAslM(this.walkerX, this.walkerZ),
       });
@@ -634,7 +828,9 @@ export class MapExplorer {
     const seenNames = new Set<string>();
     const candidates: Array<{ el: HTMLElement; meta: WorldLabel; x: number; y: number; prio: number }> = [];
 
-    for (const { meta, el } of this.labelEls) {
+    const zoomLevel = this.camDist > 7500 ? 1 : this.camDist > 1800 ? 2 : 3;
+
+    for (const { meta, el, pil } of this.labelEls) {
       const visibleLayer = meta.isProposed
         ? this.layers.proposed2027
         : meta.isCrossing
@@ -643,6 +839,12 @@ export class MapExplorer {
       if (!visibleLayer) {
         el.style.display = 'none';
         continue;
+      }
+      if (pil) {
+        if (pil.minZoomLevel > zoomLevel || !this.activeLabelCategories.has(pil.category)) {
+          el.style.display = 'none';
+          continue;
+        }
       }
       proj.copy(meta.pos).project(this.camera);
       if (proj.z < -1 || proj.z > 1) {

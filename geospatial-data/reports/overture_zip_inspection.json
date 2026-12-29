@@ -1,0 +1,532 @@
+{
+  "generated_at": "2026-12-28T05:53:52.843007+00:00",
+  "zip_path": "C:\\Users\\INTEL\\Downloads\\openkumbh-main\\openkumbh-main\\geospatial-data\\raw\\overture\\overture-2026-12-16.0-73.787,20.003,73.800,20.011.zip",
+  "zip_size_bytes": 1041181,
+  "overture_release": "2026-12-16.0",
+  "metadata": {
+    "source": "https://explore.overturemaps.org/",
+    "bboxString": "73.78671149685013,20.003339909924136,73.79974815892834,20.01072697547879",
+    "bbox": {
+      "west": 73.78671149685013,
+      "south": 20.003339909924136,
+      "east": 73.79974815892834,
+      "north": 20.01072697547879
+    },
+    "release": "2026-12-16.0",
+    "layers": [
+      "building",
+      "division",
+      "infrastructure",
+      "land",
+      "land_cover",
+      "land_use",
+      "place",
+      "segment",
+      "water"
+    ],
+    "generatedAt": "2026-12-28T05:33:46.471Z",
+    "viewUrl": "https://explore.overturemaps.org/?utm_source=chatgpt.com&mode=inspect&feature=divisions.division_area.671da109-2cd3-466a-badb-2c675e150508#15.76/20.007124/73.793083"
+  },
+  "geographic_coverage": {
+    "zip_area_km2": 1.121,
+    "nmc_padded_bbox_area_km2": 628.82,
+    "pct_of_nmc_padded_bbox": 0.18,
+    "covers_entire_city": false,
+    "covered_locality": "Panchavati / Ramkund core only"
+  },
+  "layers": [
+    {
+      "filename": "overture-2026-12-16.0-water-73.787,20.003,73.800,20.011.geojson",
+      "uncompressed_bytes": 25547,
+      "compressed_bytes": 7716,
+      "feature_count": 13,
+      "crs": {
+        "type": "name",
+        "properties": {
+          "name": "urn:ogc:def:crs:OGC:1.3:CRS84 (GeoJSON default WGS84)"
+        }
+      },
+      "extent_wgs84": [
+        73.745408,
+        19.987478,
+        73.829761,
+        20.069723
+      ],
+      "geometry_types": {
+        "Polygon": 4,
+        "LineString": 7,
+        "Point": 2
+      },
+      "invalid_geometries": 0,
+      "empty_geometries": 0,
+      "duplicate_ids": 0,
+      "attribute_keys": [
+        "class",
+        "level",
+        "names",
+        "source_tags",
+        "sources",
+        "subtype",
+        "version"
+      ],
+      "attribute_non_null_counts": {
+        "class": 13,
+        "level": 1,
+        "names": 6,
+        "source_tags": 13,
+        "sources": 13,
+        "subtype": 13,
+        "version": 13
+      },
+      "source_datasets": {
+        "OpenStreetMap": 13
+      }
+    },
+    {
+      "filename": "overture-2026-12-16.0-land-73.787,20.003,73.800,20.011.geojson",
+      "uncompressed_bytes": 34896,
+      "compressed_bytes": 4817,
+      "feature_count": 74,
+      "crs": {
+        "type": "name",
+        "properties": {
+          "name": "urn:ogc:def:crs:OGC:1.3:CRS84 (GeoJSON default WGS84)"
+        }
+      },
+      "extent_wgs84": [
+        72.999466,
+        19.9995,
+        74.000534,
+        21.0005
+      ],
+      "geometry_types": {
+        "Polygon": 6,
+        "Point": 68
+      },
+      "invalid_geometries": 0,
+      "empty_geometries": 0,
+      "duplicate_ids": 0,
+      "attribute_keys": [
+        "class",
+        "names",
+        "source_tags",
+        "sources",
+        "subtype",
+        "version"
+      ],
+      "attribute_non_null_counts": {
+        "class": 74,
+        "names": 1,
+        "source_tags": 73,
+        "sources": 74,
+        "subtype": 74,
+        "version": 74
+      },
+      "source_datasets": {
+        "OpenStreetMap": 74
+      }
+    },
+    {
+      "filename": "overture-2026-12-16.0-land_use-73.787,20.003,73.800,20.011.geojson",
+      "uncompressed_bytes": 175270,
+      "compressed_bytes": 65850,
+      "feature_count": 29,
+      "crs": {
+        "type": "name",
+        "properties": {
+          "name": "urn:ogc:def:crs:OGC:1.3:CRS84 (GeoJSON default WGS84)"
+        }
+      },
+      "extent_wgs84": [
+        -180.0,
+        -3.730837,
+        180.0,
+        31.79787
+      ],
+      "geometry_types": {
+        "MultiPolygon": 3,
+        "Polygon": 26
+      },
+      "invalid_geometries": 0,
+      "empty_geometries": 0,
+      "duplicate_ids": 0,
+      "attribute_keys": [
+        "class",
+        "names",
+        "source_tags",
+        "sources",
+        "subtype",
+        "version",
+        "wikidata"
+      ],
+      "attribute_non_null_counts": {
+        "class": 29,
+        "names": 8,
+        "source_tags": 29,
+        "sources": 29,
+        "subtype": 29,
+        "version": 29,
+        "wikidata": 2
+      },
+      "source_datasets": {
+        "OpenStreetMap": 29
+      }
+    },
+    {
+      "filename": "overture-2026-12-16.0-infrastructure-73.787,20.003,73.800,20.011.geojson",
+      "uncompressed_bytes": 48504,
+      "compressed_bytes": 13679,
+      "feature_count": 47,
+      "crs": {
+        "type": "name",
+        "properties": {
+          "name": "urn:ogc:def:crs:OGC:1.3:CRS84 (GeoJSON default WGS84)"
+        }
+      },
+      "extent_wgs84": [
+        72.97735,
+        19.656075,
+        75.484774,
+        20.229264
+      ],
+      "geometry_types": {
+        "Point": 14,
+        "LineString": 20,
+        "Polygon": 13
+      },
+      "invalid_geometries": 0,
+      "empty_geometries": 0,
+      "duplicate_ids": 0,
+      "attribute_keys": [
+        "class",
+        "level",
+        "names",
+        "source_tags",
+        "sources",
+        "subtype",
+        "version"
+      ],
+      "attribute_non_null_counts": {
+        "class": 47,
+        "level": 15,
+        "names": 12,
+        "source_tags": 47,
+        "sources": 47,
+        "subtype": 47,
+        "version": 47
+      },
+      "source_datasets": {
+        "OpenStreetMap": 47
+      }
+    },
+    {
+      "filename": "overture-2026-12-16.0-land_cover-73.787,20.003,73.800,20.011.geojson",
+      "uncompressed_bytes": 1654729,
+      "compressed_bytes": 554187,
+      "feature_count": 6,
+      "crs": {
+        "type": "name",
+        "properties": {
+          "name": "urn:ogc:def:crs:OGC:1.3:CRS84 (GeoJSON default WGS84)"
+        }
+      },
+      "extent_wgs84": [
+        67.503727,
+        1.301,
+        122.040643,
+        35.527007
+      ],
+      "geometry_types": {
+        "Polygon": 6
+      },
+      "invalid_geometries": 0,
+      "empty_geometries": 0,
+      "duplicate_ids": 0,
+      "attribute_keys": [
+        "cartography",
+        "sources",
+        "subtype",
+        "version"
+      ],
+      "attribute_non_null_counts": {
+        "cartography": 6,
+        "sources": 6,
+        "subtype": 6,
+        "version": 6
+      },
+      "source_datasets": {
+        "ESA WorldCover": 6
+      }
+    },
+    {
+      "filename": "overture-2026-12-16.0-segment-73.787,20.003,73.800,20.011.geojson",
+      "uncompressed_bytes": 363555,
+      "compressed_bytes": 69108,
+      "feature_count": 438,
+      "crs": {
+        "type": "name",
+        "properties": {
+          "name": "urn:ogc:def:crs:OGC:1.3:CRS84 (GeoJSON default WGS84)"
+        }
+      },
+      "extent_wgs84": [
+        73.567425,
+        19.691142,
+        74.222119,
+        20.15315
+      ],
+      "geometry_types": {
+        "LineString": 438
+      },
+      "invalid_geometries": 0,
+      "empty_geometries": 0,
+      "duplicate_ids": 0,
+      "attribute_keys": [
+        "access_restrictions",
+        "class",
+        "connectors",
+        "level_rules",
+        "names",
+        "rail_flags",
+        "road_flags",
+        "road_surface",
+        "routes",
+        "sources",
+        "speed_limits",
+        "subclass",
+        "subclass_rules",
+        "subtype",
+        "version"
+      ],
+      "attribute_non_null_counts": {
+        "access_restrictions": 63,
+        "class": 438,
+        "connectors": 438,
+        "level_rules": 22,
+        "names": 73,
+        "rail_flags": 2,
+        "road_flags": 22,
+        "road_surface": 4,
+        "routes": 4,
+        "sources": 438,
+        "speed_limits": 3,
+        "subclass": 3,
+        "subclass_rules": 3,
+        "subtype": 438,
+        "version": 438
+      },
+      "source_datasets": {
+        "OpenStreetMap": 487,
+        "TomTom": 75
+      }
+    },
+    {
+      "filename": "overture-2026-12-16.0-building-73.787,20.003,73.800,20.011.geojson",
+      "uncompressed_bytes": 1356359,
+      "compressed_bytes": 206743,
+      "feature_count": 2584,
+      "crs": {
+        "type": "name",
+        "properties": {
+          "name": "urn:ogc:def:crs:OGC:1.3:CRS84 (GeoJSON default WGS84)"
+        }
+      },
+      "extent_wgs84": [
+        73.786153,
+        20.003172,
+        73.799889,
+        20.011137
+      ],
+      "geometry_types": {
+        "Polygon": 2584
+      },
+      "invalid_geometries": 0,
+      "empty_geometries": 0,
+      "duplicate_ids": 0,
+      "attribute_keys": [
+        "class",
+        "has_parts",
+        "is_underground",
+        "level",
+        "names",
+        "num_floors",
+        "sources",
+        "subtype",
+        "version"
+      ],
+      "attribute_non_null_counts": {
+        "class": 18,
+        "has_parts": 2584,
+        "is_underground": 2584,
+        "level": 1,
+        "names": 33,
+        "num_floors": 10,
+        "sources": 2584,
+        "subtype": 51,
+        "version": 2584
+      },
+      "source_datasets": {
+        "OpenStreetMap": 379,
+        "Google Open Buildings": 1887,
+        "Microsoft ML Buildings": 318
+      }
+    },
+    {
+      "filename": "overture-2026-12-16.0-place-73.787,20.003,73.800,20.011.geojson",
+      "uncompressed_bytes": 813540,
+      "compressed_bytes": 116002,
+      "feature_count": 765,
+      "crs": {
+        "type": "name",
+        "properties": {
+          "name": "urn:ogc:def:crs:OGC:1.3:CRS84 (GeoJSON default WGS84)"
+        }
+      },
+      "extent_wgs84": [
+        73.78671,
+        20.003344,
+        73.79973,
+        20.010694
+      ],
+      "geometry_types": {
+        "Point": 765
+      },
+      "invalid_geometries": 0,
+      "empty_geometries": 0,
+      "duplicate_ids": 0,
+      "attribute_keys": [
+        "addresses",
+        "basic_category",
+        "brand",
+        "confidence",
+        "emails",
+        "names",
+        "phones",
+        "socials",
+        "sources",
+        "taxonomy",
+        "version",
+        "websites"
+      ],
+      "attribute_non_null_counts": {
+        "addresses": 765,
+        "basic_category": 744,
+        "brand": 61,
+        "confidence": 765,
+        "emails": 293,
+        "names": 765,
+        "phones": 572,
+        "socials": 693,
+        "sources": 765,
+        "taxonomy": 744,
+        "version": 765,
+        "websites": 206
+      },
+      "source_datasets": {
+        "meta": 689,
+        "Overture": 765,
+        "Foursquare": 30,
+        "Microsoft": 37,
+        "AllThePlaces": 7,
+        "DAC": 2
+      }
+    },
+    {
+      "filename": "overture-2026-12-16.0-division-73.787,20.003,73.800,20.011.geojson",
+      "uncompressed_bytes": 2875,
+      "compressed_bytes": 708,
+      "feature_count": 3,
+      "crs": {
+        "type": "name",
+        "properties": {
+          "name": "urn:ogc:def:crs:OGC:1.3:CRS84 (GeoJSON default WGS84)"
+        }
+      },
+      "extent_wgs84": [
+        73.789262,
+        20.005011,
+        73.793572,
+        20.008898
+      ],
+      "geometry_types": {
+        "Point": 3
+      },
+      "invalid_geometries": 0,
+      "empty_geometries": 0,
+      "duplicate_ids": 0,
+      "attribute_keys": [
+        "country",
+        "hierarchies",
+        "local_type",
+        "names",
+        "parent_division_id",
+        "region",
+        "sources",
+        "subtype",
+        "version"
+      ],
+      "attribute_non_null_counts": {
+        "country": 3,
+        "hierarchies": 3,
+        "local_type": 3,
+        "names": 3,
+        "parent_division_id": 3,
+        "region": 3,
+        "sources": 3,
+        "subtype": 3,
+        "version": 3
+      },
+      "source_datasets": {
+        "OpenStreetMap": 3
+      }
+    }
+  ],
+  "building_detail": {
+    "total_buildings": 2584,
+    "has_height_count": 0,
+    "has_num_floors_count": 10,
+    "has_roof_attributes_count": 0,
+    "has_facade_attributes_count": 0,
+    "has_name_count": 33,
+    "has_subtype_count": 51,
+    "has_class_count": 18,
+    "has_parts_true": 0,
+    "is_underground_true": 0,
+    "exact_geometry_duplicates": 0,
+    "subtypes": {
+      "commercial": 3,
+      "religious": 32,
+      "residential": 11,
+      "transportation": 1,
+      "civic": 1,
+      "outbuilding": 1,
+      "medical": 1,
+      "entertainment": 1
+    },
+    "classes": {
+      "retail": 2,
+      "residential": 11,
+      "parking": 1,
+      "shelter": 1,
+      "commercial": 1,
+      "roof": 1,
+      "hospital": 1
+    },
+    "num_floors_distribution": {
+      "1": 1,
+      "3": 4,
+      "4": 2,
+      "5": 1,
+      "7": 2
+    },
+    "missing_height_pct": 100.0,
+    "missing_floors_pct": 99.61
+  },
+  "required_additional_datasets": [
+    "Authoritative or provisional Nashik Municipal Corporation (NMC) boundary polygon",
+    "City-wide Overture Maps buildings, segments, water, land, land_use, land_cover, infrastructure, places",
+    "OpenStreetMap (OSM) full Nashik extract for building tags (levels, height, amenity, building), bridges, roads, temples, public facilities",
+    "Google Open Buildings / Microsoft Global ML Building Footprints to fill sparse/missing peripheral wards",
+    "Copernicus GLO-30 DEM covering full NMC extent (73.650-73.920E, 19.900-20.100N)"
+  ]
+}

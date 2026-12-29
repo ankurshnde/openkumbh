@@ -28,6 +28,10 @@ async function bootstrap(): Promise<void> {
       onViewModeChange: (mode) => explorer.setViewMode(mode),
       onLayersChange: (layers) => explorer.setLayers(layers),
       onJump: (target) => explorer.jumpTo(target),
+      onResetCamera: () => explorer.resetCamera(),
+      onCorridorFly: () => explorer.toggleCorridorFly(),
+      onLocationPick: (loc) => explorer.flyToLocation(loc),
+      onCategoryFilter: (cats) => explorer.setLabelCategories(cats),
       onBusRoute: (routeId) => {
         explorer.bus.selectRoute(routeId);
         if (explorer.datasetId !== 'nashik_trimbakeshwar_overview') {
@@ -37,12 +41,19 @@ async function bootstrap(): Promise<void> {
       onBusSpeed: (mult) => explorer.bus.setSpeedMultiplier(mult),
       onBusPause: () => explorer.bus.togglePause(),
       onBusReverse: () => explorer.bus.toggleReverse(),
+      onBoardBus: (busId) => explorer.boardBus(busId),
+      onExitBus: () => explorer.exitBus(),
+      onBusCameraMode: (mode) => explorer.setBusCameraMode(mode),
     });
 
-    explorer.onWorldLoaded = (id, scale) => {
+    explorer.onWorldLoaded = (id, scale, world) => {
       hud.syncDataset(id, scale);
+      hud.setPilgrimageLocations(world.pilgrimageLocations);
     };
     explorer.onTelemetry = (tel) => hud.updateTelemetry(tel);
+    explorer.onBuildingSelected = (info) => hud.showBuildingInfo(info);
+    explorer.onLocationSelected = (loc) => hud.showLocationInfo(loc);
+    explorer.onBusSelected = (bus) => hud.showBusInfo(bus);
 
     uiRoot.appendChild(hud.element);
     await explorer.init();
